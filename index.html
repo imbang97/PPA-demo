@@ -215,12 +215,12 @@ const DEMO=(()=>{
  const colOf=p=>p.split('/')[0],emit=c=>subs.filter(s=>s.c===c).forEach(s=>s.f());
  const docs=c=>Object.keys(store).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>({...store[k]})}));
  const day=864e5,now=Date.now();
- const U=[['DT-01','Dump Truck'],['EX-02','Excavator'],['WL-03','Wheel Loader'],['GS-04','Genset'],['PM-05','Pompa Air'],['LV-06','Light Vehicle']],O=[['Andi Saputra','PPA-101','Driver'],['Budi Santoso','PPA-102','Operator'],['Sari Dewi','PPA-103','Operator'],['Rahmat Hidayat','PPA-104','Driver'],['Yusuf Ali','PPA-105','Mekanik']];
+ const U=[['DT-01','Dump Truck'],['EX-02','Excavator'],['WL-03','Wheel Loader'],['GS-04','Genset'],['PM-05','Pompa Air'],['LV-06','Light Vehicle']],O=[['Ali','48271936','Driver'],['Rahmat','60384712','Operator'],['Syukur','25917403','Driver'],['Suwandi','73620158','Operator']];
  [['',2000,20000],['bd_',1500,12000],['km8_',2500,15000],['hj_',1200,10000]].forEach(([pre,min,cap])=>{
   store[pre+'settings/main']={min,cap};
   U.forEach((u,i)=>store[pre+'units/u'+i]={no:u[0],jenis:u[1],kodeP:'PPA',kode:'U'+(i+1),active:true});
   O.forEach((o,i)=>store[pre+'ops/o'+i]={name:o[0],idc:o[1],jab:o[2],active:true});
-  [[29,5000],[21,4000],[12,6000],[5,3000]].forEach(([d,l],i)=>{const ts=now-d*day+8*36e5-now%day;store[pre+'tx_in/i'+i]={liters:l,ts,at:new Date(ts).toISOString(),ref:pick(['Hendra','Wei Zhang','Pak Joko']),note:'Pengiriman tangki'}});
+  [[29,5000],[21,4000],[12,6000],[5,3000]].forEach(([d,l],i)=>{const ts=now-d*day+8*36e5-now%day;store[pre+'tx_in/i'+i]={liters:l,ts,at:new Date(ts).toISOString(),ref:'Wang Chuang',note:'Pengiriman tangki'}});
   for(let d=30;d>=0;d--)for(let k=0;k<1+Math.floor(rnd()*2);k++){const u=Math.floor(rnd()*U.length),o=Math.floor(rnd()*O.length),ts=now-d*day-Math.floor(rnd()*9*36e5);if(ts>now)continue;
    store[pre+'tx_out/o'+d+'_'+k]={liters:Math.round(40+rnd()*220),ts,at:new Date(ts).toISOString(),unitNo:U[u][0],unitId:'u'+u,opId:'o'+o,opName:O[o][0],note:pick(['Operasional','Pengisian harian','Angkut material','Pompa air'])}}});
  const db={collection:c=>({onSnapshot:cb=>{const s={c,f:()=>cb({docs:docs(c)})};subs.push(s);setTimeout(s.f,40);return()=>{const i=subs.indexOf(s);i>=0&&subs.splice(i,1)}}}),
