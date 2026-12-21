@@ -197,6 +197,10 @@ nav .nb.on::before{content:'';position:absolute;top:0;left:50%;width:18px;height
 nav .cwrap{flex:1;width:auto}
 .lpan{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
 .toast{bottom:calc(102px + env(safe-area-inset-bottom,0px))}
+.sov.cen{align-items:center;padding:16px}
+.cdl{border-radius:20px;max-height:90vh;width:min(100%,380px)}
+.cbig{font-size:34px;font-weight:800;color:var(--g);text-align:center;margin:4px 0 10px;line-height:1.1}.cbig small{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.crow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--ln);font-size:14px}.crow span{color:var(--mut)}.crow b{text-align:right}
 
 .demo{max-width:1100px;margin:0 auto;padding:2px 14px 0;font-size:11px;text-align:center;color:var(--y);font-weight:700}
 @media print{#splash,.lov,.sov{display:none}nav,.fab,header .x{display:none}}
@@ -204,7 +208,7 @@ nav .cwrap{flex:1;width:auto}
 </head>
 <body class="sp">
 <div id="splash"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="cc"><circle cx="100" cy="100" r="85"/></clipPath></defs><circle class="rtrack" cx="100" cy="100" r="92"/><circle class="rprog" cx="100" cy="100" r="92"/><g clip-path="url(#cc)"><g class="liq"><path class="wv" d="M-100 0q25 -12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V230H-100Z" fill="rgba(251,191,36,.34)"/><path class="wv w2" d="M-100 6q25 12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V230H-100Z" fill="rgba(125,211,252,.28)"/></g></g></svg><div class="rtxt"><svg viewBox="0 0 120 120" width="50" height="50" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#fff" opacity=".13"/><path d="M44 16C44 16 21 45 21 64a23 23 0 0 0 46 0C67 45 44 16 44 16z" fill="#7dd3fc"/><path d="M32 63a12 12 0 0 0 9 12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".85"/><rect x="64" y="46" width="28" height="44" rx="5" fill="#fbbf24"/><rect x="69" y="52" width="18" height="13" rx="2.5" fill="#25483c"/><path d="M92 54h5a5 5 0 0 1 5 5v19a3.5 3.5 0 0 1-7 0V68" stroke="#fbbf24" stroke-width="4.5" fill="none" stroke-linecap="round"/><rect x="60" y="90" width="36" height="7" rx="3.5" fill="#fbbf24"/></svg><h1>PUSAT<br>PELAYANAN<br>AIR</h1><div class="zh">供水服务中心</div></div></div><div class="sub">PPA Fuel Management</div><div class="pc" id="pc">0%</div></div>
-<header><div class="logo" id="logo">PPA</div><div class="tt"><b>PPA Fuel Management</b><small id="lok" style="font-weight:700;letter-spacing:.03em;opacity:1"></small><small>Sistem Monitoring Pasokan &amp; Penggunaan BBM Solar</small><small>PPA 燃油供应与使用监控系统</small></div><button id="hin" class="hbtn" aria-label="Tambah fuel masuk">＋⛽<span>Masuk<small>入库</small></span></button><button id="hadm" class="hbtn g" hidden aria-label="Admin">⚙</button></header>
+<header><div class="logo" id="logo">PPA</div><div class="tt"><b>PPA Fuel Management</b><small id="lok" style="font-weight:700;letter-spacing:.03em;opacity:1"></small><small>Sistem Monitoring Pasokan &amp; Penggunaan BBM Solar</small><small>PPA 燃油供应与使用监控系统</small></div><button id="hadm" class="hbtn g" hidden aria-label="Admin">⚙</button></header>
 <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V14C1080 66 620 -10 0 38Z"/></svg>
 <div class="demo">MODE DEMO · 演示模式 — data contoh, tidak tersimpan permanen / 示例数据，不会永久保存</div>
 <main id="m"></main>
@@ -215,14 +219,18 @@ const DEMO=(()=>{
  const colOf=p=>p.split('/')[0],emit=c=>subs.filter(s=>s.c===c).forEach(s=>s.f());
  const docs=c=>Object.keys(store).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>({...store[k]})}));
  const day=864e5,now=Date.now();
- const U=[['DT-01','Dump Truck'],['EX-02','Excavator'],['WL-03','Wheel Loader'],['GS-04','Genset'],['PM-05','Pompa Air'],['LV-06','Light Vehicle']],O=[['Ali','48271936','Driver'],['Rahmat','60384712','Operator'],['Syukur','25917403','Driver'],['Suwandi','73620158','Operator']];
- [['',2000,20000],['bd_',1500,12000],['km8_',2500,15000],['hj_',1200,10000]].forEach(([pre,min,cap])=>{
+ const U=[['DT-01','Dump Truck'],['EX-02','Excavator'],['WL-03','Wheel Loader'],['GS-04','Genset'],['PM-05','Pompa Air'],['LV-06','Light Vehicle']];
+ [['',2000,20000,'km6',[['Ali','48271936','Driver'],['Rahmat','60384712','Operator'],['Syukur','25917403','Driver'],['Suwandi','73620158','Operator']],['Wang Chuang','51936274']],
+  ['bd_',1500,12000,'bendungan',[['Darmawan','39485721','Driver'],['Faisal','82640193','Operator'],['Jumadi','17259384','Mekanik']],['Li Jun','64018297']],
+  ['km8_',2500,15000,'km8',[['Hendra','56031847','Driver'],['Yusran','90274561','Operator'],['Basri','21876493','Operator']],['Chen Hao','73195028']],
+  ['hj_',1200,10000,'hengjaya',[['Arman','48620175','Driver'],['Taufik','35914082','Operator'],['Ridwan','69207314','Mekanik']],['Liu Yang','80463195']]].forEach(([pre,min,cap,lid,O,PJ])=>{
   store[pre+'settings/main']={min,cap};
   U.forEach((u,i)=>store[pre+'units/u'+i]={no:u[0],jenis:u[1],kodeP:'PPA',kode:'U'+(i+1),active:true});
-  O.forEach((o,i)=>store[pre+'ops/o'+i]={name:o[0],idc:o[1],jab:o[2],active:true});
-  [[29,5000],[21,4000],[12,6000],[5,3000]].forEach(([d,l],i)=>{const ts=now-d*day+8*36e5-now%day;store[pre+'tx_in/i'+i]={liters:l,ts,at:new Date(ts).toISOString(),ref:'Wang Chuang',note:'Pengiriman tangki'}});
+  O.forEach((o,i)=>store[pre+'ops/o'+i]={name:o[0],idc:o[1],jab:o[2],loc:lid,active:true});
+  store[pre+'pjs/p0']={name:PJ[0],idc:PJ[1],jab:'Pengawas',loc:lid,active:true};
+  [[29,5000],[21,4000],[12,6000],[5,3000]].forEach(([d,l],i)=>{const ts=now-d*day+8*36e5-now%day;store[pre+'tx_in/i'+i]={liters:l,ts,at:new Date(ts).toISOString(),ref:PJ[0],pjId:'p0',pjIdc:PJ[1],note:'Pengiriman tangki'}});
   for(let d=30;d>=0;d--)for(let k=0;k<1+Math.floor(rnd()*2);k++){const u=Math.floor(rnd()*U.length),o=Math.floor(rnd()*O.length),ts=now-d*day-Math.floor(rnd()*9*36e5);if(ts>now)continue;
-   store[pre+'tx_out/o'+d+'_'+k]={liters:Math.round(40+rnd()*220),ts,at:new Date(ts).toISOString(),unitNo:U[u][0],unitId:'u'+u,opId:'o'+o,opName:O[o][0],note:pick(['Operasional','Pengisian harian','Angkut material','Pompa air'])}}});
+   store[pre+'tx_out/o'+d+'_'+k]={liters:Math.round(40+rnd()*220),ts,at:new Date(ts).toISOString(),unitNo:U[u][0],unitId:'u'+u,opId:'o'+o,opName:O[o][0],opIdc:O[o][1],note:pick(['Operasional','Pengisian harian','Angkut material','Pompa air'])}}});
  const db={collection:c=>({onSnapshot:cb=>{const s={c,f:()=>cb({docs:docs(c)})};subs.push(s);setTimeout(s.f,40);return()=>{const i=subs.indexOf(s);i>=0&&subs.splice(i,1)}}}),
   doc:p=>({onSnapshot:cb=>{const s={c:colOf(p),f:()=>cb({exists:!!store[p],data:()=>({...store[p]})})};subs.push(s);setTimeout(s.f,40);return()=>{const i=subs.indexOf(s);i>=0&&subs.splice(i,1)}},
    set:async o=>{store[p]=JSON.parse(JSON.stringify(o));emit(colOf(p))},update:async o=>{store[p]={...(store[p]||{}),...o};emit(colOf(p))},delete:async()=>{delete store[p];emit(colOf(p))}})};
@@ -230,8 +238,8 @@ const DEMO=(()=>{
  return{use:async n=>m[n]||null}})();
 const $=id=>document.getElementById(id);
 (()=>{const sp=$('splash');if(!sp)return;const pc=$('pc'),t0=performance.now(),tick=n=>{const q=Math.min(1,(n-t0)/2200);pc.textContent=Math.round(q*100)+'%';if(q<1&&!sp.classList.contains('out'))requestAnimationFrame(tick)};requestAnimationFrame(tick);const done=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');document.body.classList.remove('sp');[$('m'),$('nav'),document.querySelector('header')].forEach(el=>{el.classList.add('enter');el.addEventListener('animationend',()=>el.classList.remove('enter'),{once:true})});setTimeout(()=>sp.remove(),650)};setTimeout(done,2400);sp.onclick=done})();
-const S={tx_in:[],tx_out:[],units:[],ops:[],set:{},audit:[],ready:{},admin:false,tab:'dash',per:'month',page:0,q:'',ty:'',from:'',to:'',edit:null,sub:'unit'};
-let db=null,dl=null,dirty=false;
+const S={tx_in:[],tx_out:[],units:[],ops:[],pjs:[],set:{},audit:[],ready:{},admin:false,tab:'dash',per:'month',page:0,q:'',ty:'',from:'',to:'',edit:null,sub:'unit'};
+let db=null,RAW=null,dl=null,dirty=false;
 const LOCS=[{id:'km6',ic:'💧',short:'KM6',name:'PENYEDIAAN AIR KM6',zh:'KM6 供水',pre:''},{id:'bendungan',ic:'🌊',short:'BENDUNGAN',name:'BENDUNGAN',zh:'水坝',pre:'bd_'},{id:'km8',ic:'💧',short:'KM8',name:'PENYEDIAAN AIR KM8',zh:'KM8 供水',pre:'km8_'},{id:'hengjaya',ic:'🏭',short:'HENGJAYA',name:'HENGJAYA',zh:'',pre:'hj_'}];
 const Ln=l=>l.zh&&l.zh!==l.name?l.name+' · '+l.zh:l.name;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -251,9 +259,9 @@ function pinCard(){const P=h('input',{type:'text',placeholder:'PIN baru / 新密
 S.lid=(LOCS.find(l=>l.id===location.hash.slice(1))||LOCS[0]).id;
 const L=()=>LOCS.find(l=>l.id===S.lid)||LOCS[0],curLoc=L;
 let un=[];
-function start(){un.forEach(f=>{try{f()}catch(e){}});un=[];Object.assign(S,{tx_in:[],tx_out:[],units:[],ops:[],set:{},audit:[],ready:{in:0,out:0}});render();
+function start(){un.forEach(f=>{try{f()}catch(e){}});un=[];Object.assign(S,{tx_in:[],tx_out:[],units:[],ops:[],pjs:[],set:{},audit:[],ready:{in:0,out:0}});render();
  const sub=(c,k)=>un.push(db.collection(c).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));S.ready[k]=1;render()},()=>{}));
- sub('tx_in','tx_in');sub('tx_out','tx_out');sub('units','units');sub('ops','ops');
+ sub('tx_in','tx_in');sub('tx_out','tx_out');sub('units','units');sub('ops','ops');sub('pjs','pjs');
  un.push(db.collection('tx_in').onSnapshot(()=>{S.ready.in=1;render()}));un.push(db.collection('tx_out').onSnapshot(()=>{S.ready.out=1;render()}));
  un.push(db.doc('settings/main').onSnapshot(s=>{S.set=s.exists?s.data():{};S.ready.set=1;render()}));
  if(S.admin)sub('audit','audit')}
@@ -283,24 +291,24 @@ async function exportXlsx(list,btn){
   const per=(S.from||S.to)?fl(S.from)+' – '+fl(S.to):'Semua / 全部';
   const ti=list.filter(x=>x.t==='in').reduce((a,x)=>a+x.liters,0),to=list.filter(x=>x.t==='out').reduce((a,x)=>a+x.liters,0);
   const ws=wb.addWorksheet('Laporan 报告',{views:[{state:'frozen',ySplit:8}]});
-  ws.columns=[6,20,12,14,22,22,14,16,32,20].map(width=>({width}));
-  ws.mergeCells('A1:J1');ws.getCell('A1').value='PPA Fuel Management — '+Ln(lo);ws.getCell('A1').font={bold:true,size:16,color:{argb:G}};
-  ws.mergeCells('A2:J2');ws.getCell('A2').value='LAPORAN BBM SOLAR · 柴油使用与供应报告';ws.getCell('A2').font={bold:true,size:12};
-  ws.mergeCells('A3:J3');ws.getCell('A3').value='Periode / 期间: '+per+'      Dicetak / 打印时间: '+fd(Date.now());
+  ws.columns=[6,20,12,14,20,14,22,14,14,16,32,18].map(width=>({width}));
+  ws.mergeCells('A1:L1');ws.getCell('A1').value='PPA Fuel Management — '+Ln(lo);ws.getCell('A1').font={bold:true,size:16,color:{argb:G}};
+  ws.mergeCells('A2:L2');ws.getCell('A2').value='LAPORAN BBM SOLAR · 柴油使用与供应报告';ws.getCell('A2').font={bold:true,size:12};
+  ws.mergeCells('A3:L3');ws.getCell('A3').value='Periode / 期间: '+per+'      Dicetak / 打印时间: '+fd(Date.now());
   ws.getRow(5).height=34;
   [['Stok Saat Ini\n当前库存',stock(),2],['Total Masuk\n总入库',ti,4],['Total Keluar\n总出库',to,6],['Transaksi\n交易笔数',list.length,8]].forEach(([lb,v,c])=>{
    const a=ws.getCell(5,c),b=ws.getCell(6,c);a.value=lb;a.font={bold:true,color:{argb:'FF444444'}};a.alignment={wrapText:true,vertical:'middle'};a.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEEF3EE'}};
    b.value=v;b.numFmt=c===8?'0':'#,##0.0" L"';b.font={bold:true,size:14,color:{argb:G}};b.alignment={horizontal:'left'};b.fill=a.fill});
   ws.getRow(8).height=38;
-  ['No\n序号','Tanggal\n日期','Jenis\n类型','Unit\n设备','Operator\n操作员','Penanggung Jawab\n负责人','Liter\n升','Stok Setelah\n交易后库存','Keterangan\n备注','Foto\n照片'].forEach((t,i)=>{const c=ws.getCell(8,i+1);c.value=t;hs(c)});
+  ['No\n序号','Tanggal\n日期','Jenis\n类型','Unit\n设备','Operator\n操作员','ID Operator\n操作员工号','Penanggung Jawab\n负责人','ID PJ\n负责人工号','Liter\n升','Stok Setelah\n交易后库存','Keterangan\n备注','Foto\n照片'].forEach((t,i)=>{const c=ws.getCell(8,i+1);c.value=t;hs(c)});
   const SN='Foto Struk 小票',phs=[];let r=9;
   list.forEach((x,i)=>{
-   const isIn=x.t==='in',row=ws.getRow(r);
-   row.values=[i+1,new Date(x.ts-new Date(x.ts).getTimezoneOffset()*6e4),isIn?'Masuk\n入库':'Keluar\n出库',x.unitNo||'',x.opName||'',isIn?(x.ref||''):'',isIn?x.liters:-x.liters,x.after,x.note||'',''];
-   if(x.photo){phs.push(x);row.getCell(10).value={text:'Foto #'+phs.length+' / 照片 #'+phs.length,hyperlink:"#'"+SN+"'!A"+(phs.length+2)};row.getCell(10).font={color:{argb:'FF1D4ED8'},underline:true}}
-   row.getCell(2).numFmt='dd/mm/yyyy hh:mm';row.getCell(7).numFmt='#,##0.0;[Red]-#,##0.0';row.getCell(8).numFmt='#,##0.0';
+   const isIn=x.t==='in',row=ws.getRow(r),op=isIn?{n:'',i:''}:opOf(x),pj=isIn?pjOf(x):{n:'',i:''};
+   row.values=[i+1,new Date(x.ts-new Date(x.ts).getTimezoneOffset()*6e4),isIn?'Masuk\n入库':'Keluar\n出库',x.unitNo||'',op.n,op.i,pj.n,pj.i,isIn?x.liters:-x.liters,x.after,x.note||'',''];
+   if(x.photo){phs.push(x);row.getCell(12).value={text:'Foto #'+phs.length+' / 照片 #'+phs.length,hyperlink:"#'"+SN+"'!A"+(phs.length+2)};row.getCell(12).font={color:{argb:'FF1D4ED8'},underline:true}}
+   row.getCell(2).numFmt='dd/mm/yyyy hh:mm';row.getCell(9).numFmt='#,##0.0;[Red]-#,##0.0';row.getCell(10).numFmt='#,##0.0';
    row.getCell(3).font={bold:true,color:{argb:isIn?'FF2F6B52':'FFA9504A'}};
-   for(let c=1;c<=10;c++){const k=row.getCell(c);k.border=B;k.alignment={wrapText:true,vertical:'top'}}
+   for(let c=1;c<=12;c++){const k=row.getCell(c);k.border=B;k.alignment={wrapText:true,vertical:'top'}}
    r++});
   const ps=wb.addWorksheet(SN);
   ps.columns=[6,20,12,22,32,48].map(width=>({width}));
@@ -310,7 +318,7 @@ async function exportXlsx(list,btn){
   const getImg=id=>new Promise(res=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=m.naturalWidth;c.height=m.naturalHeight;c.getContext('2d').drawImage(m,0,0);res({b64:c.toDataURL('image/jpeg',.85),w:c.width,h:c.height})};m.onerror=()=>res(null);m.src=(window.DB_BLOBS[id]||'')});
   if(!phs.length){ps.getCell('A3').value='Tidak ada foto / 暂无照片'}
   for(let i=0;i<phs.length;i++){const x=phs[i],rr=i+3,row=ps.getRow(rr);
-   row.values=[i+1,new Date(x.ts-new Date(x.ts).getTimezoneOffset()*6e4),x.liters,x.ref||'',x.note||'',''];row.height=240;
+   const pq=pjOf(x);row.values=[i+1,new Date(x.ts-new Date(x.ts).getTimezoneOffset()*6e4),x.liters,pq.n+(pq.i?' ('+pq.i+')':''),x.note||'',''];row.height=240;
    row.getCell(2).numFmt='dd/mm/yyyy hh:mm';row.getCell(3).numFmt='#,##0.0';
    for(let c=1;c<=6;c++){const k=row.getCell(c);k.border=B;k.alignment={wrapText:true,vertical:'top'}}
    const im=await getImg(x.photo);
@@ -331,9 +339,13 @@ function inPer(ts,p){const n=new Date(),d=new Date(ts),sd=x=>new Date(x.getFullY
   if(p==='month')return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();
   if(p==='prev'){const pm=new Date(n.getFullYear(),n.getMonth()-1,1);return d.getMonth()===pm.getMonth()&&d.getFullYear()===pm.getFullYear()}return true}
 
-function recap(kind,list){const m={};list.forEach(x=>{const k=kind==='op'?x.opName:x.unitNo;const r=m[k]=m[k]||{n:0,l:0,last:0};r.n++;r.l+=x.liters;r.last=Math.max(r.last,x.ts)});
+const opOf=x=>{const o=S.ops.find(o=>o.id===x.opId)||S.ops.find(o=>o.name===x.opName)||{};return{n:x.opName||o.name||'',i:x.opIdc||o.idc||''}};
+const pjOf=x=>{const p=S.pjs.find(p=>p.id===x.pjId)||S.pjs.find(p=>p.name===x.ref)||{};return{n:x.ref||p.name||'',i:x.pjIdc||p.idc||''}};
+const pcell=o=>o.n?h('div',{},o.n,o.i?h('small',{style:'display:block;color:var(--mut)'},'ID '+o.i):''):'—';
+const lb=r=>{const l=LOCS.find(x=>x.id===(r.loc||S.lid))||L();return l.ic+' '+l.short};
+function recap(kind,list){const lab=k=>{if(kind!=='op')return k;const o=S.ops.find(o=>o.name===k);return o&&o.idc?k+' ('+o.idc+')':k};const m={};list.forEach(x=>{const k=kind==='op'?x.opName:x.unitNo;const r=m[k]=m[k]||{n:0,l:0,last:0};r.n++;r.l+=x.liters;r.last=Math.max(r.last,x.ts)});
   const t=h('table',{},h('tr',{},...[['Nama','名称'],['Isi','次数'],['Total','总量'],['Rata²','平均'],['Terakhir','最近']].map(c=>h('th',{},bi(...c)))));
-  Object.entries(m).sort((a,b)=>b[1].l-a[1].l).forEach(([k,r])=>t.append(h('tr',{},h('td',{},k),h('td',{},String(r.n)),h('td',{},lit(r.l)),h('td',{},lit(r.l/r.n)),h('td',{},fd(r.last)))));
+  Object.entries(m).sort((a,b)=>b[1].l-a[1].l).forEach(([k,r])=>t.append(h('tr',{},h('td',{},lab(k)),h('td',{},String(r.n)),h('td',{},lit(r.l)),h('td',{},lit(r.l/r.n)),h('td',{},fd(r.last)))));
   return h('div',{cls:'sc'},Object.keys(m).length?t:h('div',{},'—'))}
 
 function range(p){const n=new Date(),d0=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate());let a,b;
@@ -378,7 +390,7 @@ function vDash(){
  const cnt=p=>S.tx_out.filter(x=>inPer(x.ts,p)).length,sum=p=>sm(S.tx_out.filter(x=>inPer(x.ts,p)));
  const usage=h('div',{cls:'card o3'},h('h2',{},bi('Penggunaan','使用量')),h('div',{cls:'grid'},...[['today','Hari ini','今天'],['week','Minggu ini','本周'],['month','Bulan ini','本月']].map(([p,a,z])=>h('div',{cls:'k'},bi(a,z),h('b',{},cnt(p)+'x · '+fI(sum(p))+' L')))));
  const last=[...S.tx_out].sort((a,b)=>b.ts-a.ts)[0];
- const lastC=h('div',{cls:'card o6'},h('h2',{},bi('Terakhir','最近一次')),last?h('div',{},h('b',{},last.unitNo+' · '+last.opName+' · '+fI(last.liters)+' L'),h('div',{style:'color:var(--mut);font-size:13px'},fd(last.ts))):h('div',{style:'color:var(--mut)'},'—'));
+ const lastC=h('div',{cls:'card o6'},h('h2',{},bi('Terakhir','最近一次')),last?h('div',{},h('b',{},last.unitNo+' · '+opOf(last).n+(opOf(last).i?' ('+opOf(last).i+')':'')+' · '+fI(last.liters)+' L'),h('div',{style:'color:var(--mut);font-size:13px'},fd(last.ts))):h('div',{style:'color:var(--mut)'},'—'));
  const flow=h('div',{cls:'card o5'},h('h2',{},bi('Alur BBM','燃油流程')),h('div',{cls:'flow'},h('div',{},bi('Solar Masuk','燃油入库'),h('b',{},fI(ti)+' L')),h('span',{},'→'),h('div',{},bi('Tangki','储油罐'),h('b',{},fI(s)+' L')),h('span',{},'→'),h('div',{},bi('Solar Keluar','燃油出库'),h('b',{},fI(to)+' L')),h('span',{},'→'),h('div',{},bi('Unit & Operator','设备与操作员'),h('b',{},S.units.filter(u=>u.active!==false).length+' / '+S.ops.filter(o=>o.active!==false).length))));
  const PL={today:'Hari ini',week:'Minggu ini',month:'Bulan ini',prev:'Bulan lalu',all:'Semua'};
  const rec=h('div',{cls:'card o4'},h('h2',{},bi('Rekap · '+PL[S.per],'汇总')),h('b',{},bi('Per Operator','按操作员')),recap('op',pout),h('b',{},bi('Per Unit','按设备')),recap('unit',pout));
@@ -386,83 +398,99 @@ function vDash(){
 
 function vOut(){if(!S.admin&&!S.ready.set)return h('div',{cls:'card'},'Memuat… / 加载中…');if(lockedOut())return vLock();
   const au=S.units.filter(u=>u.active!==false),ao=S.ops.filter(o=>o.active!==false);
-  const dl2=h('datalist',{id:'ul'},au.map(u=>h('option',{value:u.no})));
+  const dl2='';
   const ud=h('div',{cls:'k'},'—'),od=h('div',{cls:'k'},'—');
-  const sel=h('select',{id:'fo'},h('option',{value:''},'— Operator / 操作员 —'),ao.map(o=>h('option',{value:o.id},o.name)));
-  const un=h('input',{id:'fu',list:'ul',placeholder:'Nomor Unit / 设备编号',autocomplete:'off'});
-  const upd=()=>{const u=au.find(x=>x.no===un.value),o=ao.find(x=>x.id===sel.value);ud.textContent=u?`${u.no} · ${u.jenis||'-'} · ${u.kodeP||'-'} · ${u.kode||'-'}`:'—';od.textContent=o?`${o.name} · ID ${o.idc||'-'} · ${o.jab||'-'}`:'—'};
-  un.oninput=upd;sel.onchange=upd;
+  const sel=h('select',{id:'fo'},h('option',{value:''},'— Operator / 操作员 —'),ao.map(o=>h('option',{value:o.id},o.name+(o.idc?' · '+o.idc:''))));
+  const un=h('select',{id:'fu'},h('option',{value:''},'— Nomor Unit / 设备编号 —'),[...au].sort((a,b)=>String(a.no).localeCompare(String(b.no),undefined,{numeric:true})).map(u=>h('option',{value:u.no},u.no+' · '+(u.jenis||''))));
+  const upd=()=>{const u=au.find(x=>x.no===un.value),o=ao.find(x=>x.id===sel.value);ud.textContent=u?`${u.no} · ${u.jenis||'-'} · ${u.kodeP||'-'} · ${u.kode||'-'}`:'—';od.textContent=o?`${lb(o)} · ${o.name} · ID ${o.idc||'-'} · ${o.jab||'-'}`:'—'};
+  un.onchange=upd;sel.onchange=upd;
   const L=h('input',{id:'fl',type:'number',inputmode:'decimal',min:'0',step:'0.1'}),D=h('input',{type:'datetime-local',value:loc()}),N=h('input',{maxlength:'80'});
   const go=h('button',{cls:'p',on:{onclick:async()=>{
     const u=au.find(x=>x.no===un.value),o=ao.find(x=>x.id===sel.value),l=parseFloat(L.value);
     if(!u||!o)return say('mo','need');if(!(l>0))return say('mo','lit');if(l>stock())return say('mo','stk');
-    go.disabled=true;try{const t=new Date(D.value||Date.now());await db.doc('tx_out/'+uid()).set({liters:l,ts:t.getTime(),at:t.toISOString(),unitNo:u.no,unitId:u.id,opId:o.id,opName:o.name,note:N.value.trim()});L.value='';N.value='';D.value=loc();say('mo','ok',1)}catch(e){say('mo','bad')}go.disabled=false}}},bi('Simpan Solar Keluar','保存出库'));
+    confirmDlg([['Lokasi / 地点',curLoc().ic+' '+Ln(curLoc())],['Unit / 设备',u.no+' · '+(u.jenis||'')],['Operator / 操作员',o.name+(o.idc?' · ID '+o.idc:'')],['Waktu / 时间',fd(D.value||Date.now())],['Sisa stok / 剩余库存',fI(stock()-l)+' L']],[fI(l)+' L',fZ(l)+' 升'],async()=>{go.disabled=true;try{const t=new Date(D.value||Date.now());await db.doc('tx_out/'+uid()).set({liters:l,ts:t.getTime(),at:t.toISOString(),unitNo:u.no,unitId:u.id,opId:o.id,opName:o.name,opIdc:o.idc||'',note:N.value.trim()});L.value='';N.value='';D.value=loc();say('mo','ok',1)}catch(e){say('mo','bad')}go.disabled=false})}}},bi('Simpan Solar Keluar','保存出库'));
   return h('div',{cls:'card'},dl2,h('h2',{},bi('Input Solar Keluar','出库登记')),h('div',{cls:'k',style:'margin-bottom:6px'},curLoc().ic+' '+Ln(curLoc())),h('label',{},'Unit / 设备'),un,ud,h('label',{},'Operator / 操作员'),sel,od,h('label',{},'Liter / 升'),L,h('label',{},'Tanggal & Jam / 日期时间'),D,h('label',{},'Keperluan / 用途'),N,go,h('div',{id:'mo',cls:'msg'}))}
 
 function vHist(){
   let all=ledger().reverse();const q=S.q.toLowerCase();
-  all=all.filter(x=>(!S.ty||x.t===S.ty)&&(!S.from||x.ts>=new Date(S.from).getTime())&&(!S.to||x.ts<=new Date(S.to).getTime()+864e5)&&(!q||[x.unitNo,x.opName,x.note,x.ref].join(' ').toLowerCase().includes(q)));
+  all=all.filter(x=>(!S.ty||x.t===S.ty)&&(!S.from||x.ts>=new Date(S.from).getTime())&&(!S.to||x.ts<=new Date(S.to).getTime()+864e5)&&(!q||[x.unitNo,x.opName,x.opIdc,x.note,x.ref,x.pjIdc].join(' ').toLowerCase().includes(q)));
   const pg=20,pages=Math.max(1,Math.ceil(all.length/pg));S.page=Math.min(S.page,pages-1);
   const rows=all.slice(S.page*pg,S.page*pg+pg);
-  const th=h('tr',{},...[['Tanggal','日期'],['Jenis','类型'],['Unit','设备'],['Operator','操作员'],['Liter','升'],['Stok','库存'],['Ket.','备注'],...(S.admin&&S.auth?[['','']]:[])].map(c=>h('th',{},bi(...c))));
+  const th=h('tr',{},...[['Tanggal','日期'],['Jenis','类型'],['Unit','设备'],['Operator','操作员'],['Penanggung Jawab','负责人'],['Liter','升'],['Stok','库存'],['Ket.','备注'],...(S.admin&&S.auth?[['','']]:[])].map(c=>h('th',{},bi(...c))));
   const tb=h('table',{},th);
   rows.forEach(x=>{const col=x.t==='in'?'tx_in':'tx_out';
-    tb.append(h('tr',{},h('td',{},fd(x.ts)),h('td',{cls:x.t},x.t==='in'?bi('Masuk','入库'):bi('Keluar','出库')),h('td',{},x.unitNo||'—'),h('td',{},x.opName||'—'),h('td',{cls:x.t},(x.t==='in'?'+':'−'),lit(x.liters)),h('td',{},lit(x.after)),h('td',{},(x.ref?'PJ/负责人: '+x.ref+' ':'')+(x.note||''),x.photo?h('button',{cls:'s',style:'margin-left:6px',on:{onclick:()=>showPhoto(x.photo)}},'📷'):''),
+    tb.append(h('tr',{},h('td',{},fd(x.ts)),h('td',{cls:x.t},x.t==='in'?bi('Masuk','入库'):bi('Keluar','出库')),h('td',{},x.unitNo||'—'),h('td',{},x.t==='out'?pcell(opOf(x)):'—'),h('td',{},x.t==='in'?pcell(pjOf(x)):'—'),h('td',{cls:x.t},(x.t==='in'?'+':'−'),lit(x.liters)),h('td',{},lit(x.after)),h('td',{},x.note||'',x.photo?h('button',{cls:'s',style:'margin-left:6px',on:{onclick:()=>showPhoto(x.photo)}},'📷'):''),
      S.admin&&S.auth?h('td',{},h('button',{cls:'s',on:{onclick:()=>{S.edit={col,id:x.id,l:x.liters,n:x.note||''};render()}}},'✎'),' ',h('button',{cls:'s d',on:{onclick:async e=>{const b=e.target;if(!b.dataset.c){b.dataset.c=1;b.textContent=ZH.del.join(' ');return}try{await db.doc(col+'/'+x.id).delete();log('delete '+col,x.liters+' L '+(x.unitNo||''))}catch(er){}}}},'🗑')):''))});
   const ed=S.edit?h('div',{cls:'card'},h('h2',{},bi('Edit Transaksi','编辑记录')),h('label',{},'Liter / 升'),h('input',{id:'el',type:'number',step:'0.1',value:S.edit.l}),h('label',{},'Keterangan / 备注'),h('input',{id:'en',value:S.edit.n}),
     h('div',{cls:'row'},h('button',{cls:'p',on:{onclick:async()=>{const l=parseFloat($('el').value);if(!(l>0))return;try{await db.doc(S.edit.col+'/'+S.edit.id).update({liters:l,note:$('en').value.trim()});log('edit '+S.edit.col,S.edit.l+'→'+l)}catch(e){}S.edit=null;render()}}},'Simpan / 保存'),h('button',{cls:'p',style:'background:var(--mut)',on:{onclick:()=>{S.edit=null;render()}}},'Batal / 取消'))):'';
   const f=(k,ph,tp)=>h('input',{type:tp||'text',placeholder:ph,value:S[k],on:{onchange:e=>{S[k]=e.target.value;S.page=0;render()}}});
   const ty=h('select',{on:{onchange:e=>{S.ty=e.target.value;S.page=0;render()}}},h('option',{value:''},'Semua / 全部'),h('option',{value:'in'},'Masuk / 入库'),h('option',{value:'out'},'Keluar / 出库'));ty.value=S.ty;
-  return h('div',{},ed,h('div',{cls:'card'},h('h2',{},bi('Riwayat Transaksi','交易记录')),f('q','Cari / 搜索'),h('div',{cls:'row',style:'margin-top:6px'},ty,f('from','','date'),f('to','','date')),
+  return h('div',{},ed,h('div',{cls:'card'},h('div',{cls:'row',style:'margin-bottom:8px;align-items:center'},h('h2',{style:'margin:0'},bi('Riwayat Transaksi','交易记录')),dl?h('button',{cls:'p',style:'flex:none;width:auto;margin:0;padding:9px 14px;font-size:13px',on:{onclick:e=>exportXlsx(all.slice().reverse(),e.currentTarget)}},bi('Export Excel + Foto','导出Excel（含照片）')):''),f('q','Cari / 搜索'),h('div',{cls:'row',style:'margin-top:6px'},ty,f('from','','date'),f('to','','date')),
     h('div',{cls:'sc',style:'margin-top:8px'},tb),!rows.length?h('div',{cls:'msg'},'Tidak ada data / 暂无数据'):'',
-    h('div',{cls:'row',style:'margin-top:8px'},h('button',{cls:'s',on:{onclick:()=>{S.page=Math.max(0,S.page-1);render()}}},'◀'),h('span',{style:'text-align:center'},(S.page+1)+' / '+pages),h('button',{cls:'s',on:{onclick:()=>{S.page=Math.min(pages-1,S.page+1);render()}}},'▶')),
-    dl?h('button',{cls:'p',on:{onclick:e=>exportXlsx(all.slice().reverse(),e.currentTarget)}},bi('Export Laporan Excel + Foto','导出Excel报告（含小票照片）')):''))}
+    h('div',{cls:'row',style:'margin-top:8px'},h('button',{cls:'s',on:{onclick:()=>{S.page=Math.max(0,S.page-1);render()}}},'◀'),h('span',{style:'text-align:center'},(S.page+1)+' / '+pages),h('button',{cls:'s',on:{onclick:()=>{S.page=Math.min(pages-1,S.page+1);render()}}},'▶'))))}
 
 function mini(col,title,fields,list,desc){
   const ins=fields.map(f=>h('input',{placeholder:f[1],id:'f_'+col+f[0]}));
-  return h('div',{cls:'card'},h('h2',{},title),ins,h('button',{cls:'p',on:{onclick:async()=>{const o={active:true};let ok=true;fields.forEach(f=>{const v=$('f_'+col+f[0]).value.trim();if(f[2]&&!v)ok=false;o[f[0]]=v});if(!ok)return;try{await db.doc(col+'/'+uid()).set(o);log('add '+col,Object.values(o).join(' '));ins.forEach(i=>i.value='')}catch(e){}}}},'+ Tambah / 添加'),
-   h('div',{cls:'sc',style:'margin-top:8px'},h('table',{},list.map(r=>h('tr',{},h('td',{},desc(r)),h('td',{},h('button',{cls:'s',on:{onclick:async()=>{try{await db.doc(col+'/'+r.id).update({active:r.active===false});log('toggle '+col,desc(r))}catch(e){}}}},r.active===false?'Aktifkan / 启用':'Nonaktif / 停用')))))))}
+  return h('div',{cls:'card'},h('h2',{},title),ins,h('button',{cls:'p',on:{onclick:async()=>{const o={active:true,loc:S.lid};let ok=true;fields.forEach(f=>{const v=$('f_'+col+f[0]).value.trim();if(f[2]&&!v)ok=false;o[f[0]]=v});if(!ok)return;try{await db.doc(col+'/'+uid()).set(o);log('add '+col,Object.values(o).join(' '));ins.forEach(i=>i.value='')}catch(e){}}}},'+ Tambah / 添加'),
+   h('div',{cls:'sc',style:'margin-top:8px'},h('table',{},list.map(r=>h('tr',{},h('td',{},desc(r)),h('td',{},h('button',{cls:'s',on:{onclick:async()=>{try{await db.doc(col+'/'+r.id).update({active:r.active===false});log('toggle '+col,desc(r))}catch(e){}}}},r.active===false?'Aktifkan / 启用':'Nonaktif / 停用'),(col==='ops'||col==='pjs')?h('button',{cls:'s',style:'margin-left:6px',on:{onclick:()=>openMove(col,r)}},'📍 Pindah / 调动'):''))))))}
 
-function vIn(close){const L=h('input',{type:'number',inputmode:'decimal',min:'0',step:'0.1'}),D=h('input',{type:'datetime-local',value:loc()}),R=h('input',{placeholder:'Nama / 姓名'}),N=h('input',{placeholder:'Keterangan / 备注'}),F=h('input',{type:'file',accept:'image/*'}),pv=h('div',{cls:'msg ok'});F.onchange=()=>{pv.textContent=F.files[0]?'✓ '+F.files[0].name:''};
-    return h('div',{cls:'card'},h('h2',{},bi('Input Solar Masuk','入库登记')),h('label',{},'Liter / 升'),L,h('label',{},'Tanggal & Jam / 日期时间'),D,h('label',{},'Penanggung Jawab / 负责人'),R,N,h('label',{},'Foto Struk / 小票照片 (opsional / 可选)'),F,pv,h('button',{cls:'p',on:{onclick:async e=>{const l=parseFloat(L.value);if(!(l>0))return say('mi','lit');const bt=e.currentTarget;bt.disabled=true;try{let photo='';if(F.files[0]){const as=await DEMO.use('assets');if(!as)throw 0;photo=(await as.upload(await shrink(F.files[0]))).id}const t=new Date(D.value||Date.now());await db.doc('tx_in/'+uid()).set({liters:l,ts:t.getTime(),at:t.toISOString(),ref:R.value.trim(),note:N.value.trim(),photo});log('masuk',l+' L'+(photo?' +foto':''));L.value=R.value=N.value='';F.value='';pv.textContent='';D.value=loc();say('mi','ok',1);close&&setTimeout(close,600)}catch(er){say('mi','bad')}bt.disabled=false}}},bi('Simpan Solar Masuk','保存入库')),h('div',{id:'mi',cls:'msg'}))}
-const ADM={id:'demo',h:'d584cf5d2ea845b252aea035ce167c019724b7ab6ac79e8269329a81ff5fd3a2'};
+function vIn(close){const pj=S.pjs.filter(p=>p.active!==false).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''))),
+ L=h('input',{type:'number',inputmode:'decimal',min:'0',step:'0.1'}),D=h('input',{type:'datetime-local',value:loc()}),
+ R=h('select',{},h('option',{value:''},'— Penanggung Jawab / 负责人 —'),pj.map(p=>h('option',{value:p.id},p.name+(p.idc?' · '+p.idc:'')))),
+ rd=h('div',{cls:'k'},'—'),N=h('input',{placeholder:'Keterangan / 备注'}),F=h('input',{type:'file',accept:'image/*'}),pv=h('div',{cls:'msg ok'});
+ R.onchange=()=>{const p=pj.find(x=>x.id===R.value);rd.textContent=p?`${lb(p)} · ${p.name} · ID ${p.idc||'-'} · ${p.jab||'-'}`:'—'};
+ F.onchange=()=>{pv.textContent=F.files[0]?'✓ '+F.files[0].name:''};
+ return h('div',{cls:'card'},h('h2',{},bi('Input Solar Masuk','入库登记')),h('div',{cls:'k',style:'margin-bottom:6px'},curLoc().ic+' '+Ln(curLoc())),h('label',{},'Liter / 升'),L,h('label',{},'Tanggal & Jam / 日期时间'),D,h('label',{},'Penanggung Jawab / 负责人'),R,rd,pj.length?'':h('div',{cls:'msg err'},'Belum ada penanggung jawab. Tambahkan di Admin. / 请先在管理页添加负责人。'),h('label',{},'Keterangan / 备注'),N,h('label',{},'Foto Struk / 小票照片 (opsional / 可选)'),F,pv,
+  h('button',{cls:'p',on:{onclick:async e=>{const l=parseFloat(L.value),p=pj.find(x=>x.id===R.value);if(!p)return toast('Pilih penanggung jawab / 请选择负责人',0);if(!(l>0))return say('mi','lit');const bt=e.currentTarget;confirmDlg([['Lokasi / 地点',curLoc().ic+' '+Ln(curLoc())],['Penanggung Jawab / 负责人',p.name+(p.idc?' · ID '+p.idc:'')],['Waktu / 时间',fd(D.value||Date.now())],['Stok setelah / 入库后库存',fI(stock()+l)+' L']],[fI(l)+' L',fZ(l)+' 升'],async()=>{bt.disabled=true;
+   try{let photo='';if(F.files[0]){const as=await DEMO.use('assets');if(!as)throw 0;photo=(await as.upload(await shrink(F.files[0]))).id}
+    const t=new Date(D.value||Date.now());await db.doc('tx_in/'+uid()).set({liters:l,ts:t.getTime(),at:t.toISOString(),ref:p.name,pjId:p.id,pjIdc:p.idc||'',note:N.value.trim(),photo});
+    log('masuk',l+' L'+(photo?' +foto':''));L.value=N.value='';R.value='';rd.textContent='—';F.value='';pv.textContent='';D.value=loc();say('mi','ok',1);close&&setTimeout(close,600)}catch(er){say('mi','bad')}bt.disabled=false})}}},bi('Simpan Solar Masuk','保存入库')),h('div',{id:'mi',cls:'msg'}))}
+function vInTab(){if(!S.canIn)return h('div',{cls:'card'},h('h2',{},bi('Input Solar Masuk','入库登记')),h('div',{cls:'k',style:'margin-bottom:8px'},curLoc().ic+' '+Ln(curLoc())),h('div',{},bi('🔒 Hanya pengawas atau admin yang dapat menambah fuel masuk.','仅监督员或管理员可添加入库。')));return vIn()}
+const ADM={id:'PPA',h:'7c95da561320dea7472a84ea151309481ab1418466ad3b759e04823ed29be575'};
 async function shaA(id,pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ppa-admin:'+id+':'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function closeSheet(){document.querySelectorAll('.sh').forEach(e=>e.remove())}
 function sheet(...kids){closeSheet();const ov=h('div',{cls:'sov sh',on:{onclick:e=>{if(e.target===ov)closeSheet()}}},h('div',{cls:'spanel'},...kids));document.body.append(ov);return ov}
-function openIn(){if(!db)return toast('Data belum siap / 数据未就绪',0);
- if(!S.canIn)return toast('Hanya pengawas/admin yang bisa menambah fuel masuk / 仅监督员或管理员可添加入库',0);
- const l=L();sheet(h('div',{cls:'row',style:'margin-bottom:8px'},h('b',{},l.ic+' '+Ln(l)+' · Solar Masuk 入库'),h('button',{cls:'s',style:'flex:none',on:{onclick:closeSheet}},'✕')),vIn(closeSheet))}
+function confirmDlg(rows,big,onOk){closeSheet();const ov=h('div',{cls:'sov sh cen',on:{onclick:e=>{if(e.target===ov)closeSheet()}}},h('div',{cls:'spanel cdl'},h('h2',{},bi('⚠️ Periksa kembali','请再次核对')),h('div',{cls:'cbig'},big[0],h('small',{},big[1])),...rows.map(([a,v])=>h('div',{cls:'crow'},h('span',{},a),h('b',{},v))),h('div',{style:'margin:10px 0 4px;font-size:13px;color:var(--mut)'},bi('Apakah jumlah dan datanya sudah benar?','数量和资料是否正确？')),h('div',{cls:'row',style:'margin-top:8px'},h('button',{cls:'s',style:'padding:12px',on:{onclick:closeSheet}},bi('Periksa lagi','再检查')),h('button',{cls:'p',style:'margin:0',on:{onclick:()=>{closeSheet();onOk()}}},bi('Ya, simpan','确认保存')))));document.body.append(ov)}
+function openMove(col,r){const cur=L(),nm=r.name+(r.idc?' · ID '+r.idc:'');
+ const opts=LOCS.filter(l=>l.id!==S.lid).map(l=>h('button',{cls:'locb',on:{onclick:()=>confirmDlg([['Pekerja / 员工',nm],['Dari / 从',cur.ic+' '+Ln(cur)],['Ke / 到',l.ic+' '+Ln(l)]],['→ '+l.short,'Pindah lokasi / 调动地点'],()=>doMove(col,r,l))}},h('span',{cls:'lic'},l.ic),bi(l.name,l.zh||'')));
+ sheet(h('div',{cls:'row',style:'margin-bottom:8px'},h('b',{},'📍 Pindahkan '+r.name+' · 调动到'),h('button',{cls:'s',style:'flex:none',on:{onclick:closeSheet}},'✕')),...opts)}
+async function doMove(col,r,l){try{const d={...r};delete d.id;d.loc=l.id;d.movedFrom=S.lid;d.movedAt=Date.now();
+  await RAW.doc(l.pre+col+'/'+uid()).set(d);
+  if(col==='ops')for(const x of S.tx_out.filter(x=>x.opId===r.id&&!x.opIdc))await db.doc('tx_out/'+x.id).update({opIdc:r.idc||''});
+  if(col==='pjs')for(const x of S.tx_in.filter(x=>x.pjId===r.id&&!x.pjIdc))await db.doc('tx_in/'+x.id).update({pjIdc:r.idc||''});
+  await db.doc(col+'/'+r.id).delete();log('pindah '+col,r.name+' → '+l.id);toast('Dipindahkan ke '+l.short+' / 已调动到 '+l.short,1)}catch(e){toast('Gagal memindahkan / 调动失败',0)}}
 function openLogin(){const I=h('input',{placeholder:'ID',autocomplete:'username',autocapitalize:'off'}),P=h('input',{type:'password',placeholder:'Password / 密码',autocomplete:'current-password'});
  const run=async()=>{if(Date.now()<(S.until||0))return toast('Coba lagi sebentar / 请稍后再试',0);
-  if(I.value.trim()===ADM.id&&await shaA(I.value.trim(),P.value)===ADM.h){S.auth=1;S.fail=0;closeSheet();S.tab='adm';S.sub='unit';S.anim=1;render()}
+  if(I.value.trim().toLowerCase()===ADM.id.toLowerCase()&&await shaA(ADM.id,P.value)===ADM.h){S.auth=1;S.fail=0;closeSheet();S.tab='adm';S.sub='unit';S.anim=1;render()}
   else{S.fail=(S.fail||0)+1;if(S.fail>=5){S.until=Date.now()+30000;S.fail=0}toast('ID atau password salah / 账号或密码错误',0)}};
  P.onkeydown=e=>{if(e.key==='Enter')run()};
- sheet(h('h2',{},bi('Login Admin','管理员登录')),h('div',{cls:'k',style:'margin-bottom:6px'},'Demo: ID demo · Password demo / 演示账号: demo · demo'),h('label',{},'ID'),I,h('label',{},'Password / 密码'),P,h('button',{cls:'p',on:{onclick:run}},bi('Masuk','登录')));I.focus()}
+ sheet(h('h2',{},bi('Login Admin','管理员登录')),h('div',{cls:'k',style:'margin-bottom:6px'},'Demo: ID PPA · Password demo / 演示账号: PPA · demo'),h('label',{},'ID'),I,h('label',{},'Password / 密码'),P,h('button',{cls:'p',on:{onclick:run}},bi('Masuk','登录')));I.focus()}
 function vAdm(){
   const mk=(v,a,z)=>h('button',{cls:'s'+(S.sub===v?' on':''),on:{onclick:()=>{S.sub=v;render()}}},a+' '+z);
-  const tabs=h('div',{cls:'tabs'},mk('unit','Unit','设备'),mk('op','Operator','操作员'),mk('set','Pengaturan','设置'),mk('log','Audit','审计'));
+  const tabs=h('div',{cls:'tabs'},mk('unit','Unit','设备'),mk('op','Operator','操作员'),mk('pj','Penanggung Jawab','负责人'),mk('set','Pengaturan','设置'),mk('log','Audit','审计'));
   let b;
   if(S.sub==='unit')b=mini('units',bi('Master Unit','设备主数据'),[['no','Nomor Unit / 设备编号',1],['jenis','Jenis Unit / 类型'],['kodeP','Kode Perusahaan / 公司代码'],['kode','Kode Unit / 设备代码']],S.units,r=>`${r.no} · ${r.jenis||''} · ${r.kodeP||''} · ${r.kode||''}${r.active===false?' (nonaktif/停用)':''}`);
-  else if(S.sub==='op')b=mini('ops',bi('Master Operator','操作员主数据'),[['name','Nama / 姓名',1],['idc','ID Card / 工号'],['jab','Jabatan / 职位']],S.ops,r=>`${r.name} · ${r.idc||''} · ${r.jab||''}${r.active===false?' (nonaktif/停用)':''}`);
+  else if(S.sub==='op')b=mini('ops',bi('Master Operator','操作员主数据'),[['name','Nama / 姓名',1],['idc','ID Card / 工号'],['jab','Jabatan / 职位']],S.ops,r=>`${lb(r)} · ${r.name} · ${r.idc||''} · ${r.jab||''}${r.active===false?' (nonaktif/停用)':''}`);
+  else if(S.sub==='pj')b=mini('pjs',bi('Master Penanggung Jawab','负责人主数据'),[['name','Nama / 姓名',1],['idc','ID Card / 工号'],['jab','Jabatan / 职位']],S.pjs,r=>`${lb(r)} · ${r.name} · ${r.idc||''} · ${r.jab||''}${r.active===false?' (nonaktif/停用)':''}`);
   else if(S.sub==='set'){const M=h('input',{type:'number',min:'0',value:S.set.min||0}),CP=h('input',{type:'number',min:'0',value:S.set.cap||'',placeholder:'mis. 20000'});b=h('div',{cls:'card'},h('h2',{},bi('Batas Stok Minimum','最低库存')),h('label',{},'Liter / 升 (kuning/黄 = 1,5×)'),M,h('label',{},'Kapasitas Tangki / 油罐容量 (L, opsional / 可选)'),CP,h('button',{cls:'p',on:{onclick:async()=>{try{await db.doc('settings/main').set({...S.set,min:parseFloat(M.value)||0,cap:parseFloat(CP.value)||0});log('set min',M.value);say('ms','ok',1)}catch(e){say('ms','bad')}}}},'Simpan / 保存'),h('div',{id:'ms',cls:'msg'}))}
   else b=h('div',{cls:'card'},h('h2',{},bi('Audit Log','审计日志')),h('div',{cls:'sc'},h('table',{},[...S.audit].sort((a,b)=>b.ts-a.ts).slice(0,60).map(r=>h('tr',{},h('td',{},fd(r.ts)),h('td',{},r.a),h('td',{},r.d))))));
   return h('div',{},h('div',{cls:'row',style:'margin-bottom:8px'},h('button',{cls:'s',on:{onclick:()=>{S.tab='dash';S.anim=1;render()}}},'← Beranda 返回'),h('button',{cls:'s d',on:{onclick:()=>{S.auth=0;S.tab='dash';S.anim=1;render()}}},'Keluar Admin 退出')),tabs,b,S.sub==='set'?pinCard():'')}
 
 function render(){
   const act=document.activeElement;if(act&&/INPUT|SELECT|TEXTAREA/.test(act.tagName)&&$('m').contains(act)){dirty=true;return}
-  dirty=false;const tabs=['dash','out','hist'];if(!tabs.includes(S.tab)&&!(S.tab==='adm'&&S.admin&&S.auth))S.tab='dash';
+  dirty=false;const tabs=['dash','out','in','hist'];if(!tabs.includes(S.tab)&&!(S.tab==='adm'&&S.admin&&S.auth))S.tab='dash';
   const IC={dash:'🏠',out:'⛽',hist:'📋',adm:'⚙️'};const nv=$('nav');nv.textContent='';
  const cb=()=>{const l=L();return h('div',{cls:'cwrap'},h('button',{cls:'cbtn','aria-label':'Lokasi '+l.name,on:{onclick:()=>{const a=document.activeElement;a&&a.blur&&a.blur();S.pop=!S.pop;renderPop()}}},h('span',{cls:'cic'},l.ic),h('span',{cls:'cnm'},l.short)))};
  const T2={dash:['Beranda','首页'],out:['Keluar','出库'],in:['Masuk','入库'],hist:['Riwayat','记录']},IC2={...IC,in:'📥'};
  ['dash','out','loc','in','hist'].forEach(t=>{if(t==='loc')return nv.append(cb());
-  nv.append(h('button',{cls:'nb'+(S.tab===t?' on':''),on:{onclick:()=>{navigator.vibrate&&navigator.vibrate(8);if(t==='in')return openIn();S.tab=t;S.edit=null;S.anim=1;render()}}},h('span',{cls:'ic'},IC2[t]),bi(...T2[t])))});
-  let v;try{v=({dash:vDash,out:vOut,hist:vHist,adm:vAdm})[S.tab]()}catch(e){v=h('div',{cls:'card'},'Terjadi kesalahan tampilan / 显示出错: '+e.message)}if(S.tab==='out'||S.tab==='adm')v.classList.add('narrow');if(S.anim){v.className+=' pg';S.anim=0}$('m').textContent='';$('m').append(v);renderPop()}
+  nv.append(h('button',{cls:'nb'+(S.tab===t?' on':''),on:{onclick:()=>{navigator.vibrate&&navigator.vibrate(8);S.tab=t;S.edit=null;S.anim=1;render()}}},h('span',{cls:'ic'},IC2[t]),bi(...T2[t])))});
+  let v;try{v=({dash:vDash,out:vOut,in:vInTab,hist:vHist,adm:vAdm})[S.tab]()}catch(e){v=h('div',{cls:'card'},'Terjadi kesalahan tampilan / 显示出错: '+e.message)}if(S.tab==='out'||S.tab==='in'||S.tab==='adm')v.classList.add('narrow');if(S.anim){v.className+=' pg';S.anim=0}$('m').textContent='';$('m').append(v);renderPop()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty)render()},300));
 
 (async()=>{
-  const user=await DEMO.use('user');const raw=await DEMO.use('db');db=raw?{doc:q=>raw.doc(L().pre+q),collection:q=>raw.collection(L().pre+q)}:null;dl=await DEMO.use('downloads');
+  const user=await DEMO.use('user');const raw=await DEMO.use('db');RAW=raw;db=raw?{doc:q=>raw.doc(L().pre+q),collection:q=>raw.collection(L().pre+q)}:null;dl=await DEMO.use('downloads');
   try{S.admin=user?await user.isOwner():false;S.canIn=S.admin||(user?await user.canEdit():false)}catch(e){}
-  $('hadm').hidden=!S.admin;$('hin').onclick=openIn;$('hadm').onclick=()=>{S.auth?(S.tab='adm',S.anim=1,render()):openLogin()};
+  $('hadm').hidden=!S.admin;$('hadm').onclick=()=>{S.auth?(S.tab='adm',S.anim=1,render()):openLogin()};
   render();if(!db){$('m').textContent='Data tidak tersedia / 数据不可用. Login claude.ai.';return}
   $('lok').textContent=Ln(L());start();addEventListener('hashchange',()=>go(location.hash.slice(1)));
 })();
