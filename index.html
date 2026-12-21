@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PPA Fuel Management · DEMO</title>
+<meta name="claude:search" content="Demo aplikasi monitoring pasokan dan penggunaan BBM Solar dua bahasa dengan data contoh untuk empat lokasi (Indonesia dan Mandarin). Dashboard stok dengan indikator hijau kuning merah, input solar masuk dan keluar per unit dan operator, riwayat dengan stok setelah transaksi, rekap, dan audit log untuk administrator. Mirip buku log tangki solar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d7561">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PPA Fuel">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{--bg:#f4f6f4;--card:#fff;--tx:#1a2a1f;--mut:#667a6c;--ln:#dfe6e0;--g:#15803d;--gl:#dcfce7;--y:#ca8a04;--r:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a13;--card:#18251c;--tx:#e8f2ea;--mut:#98ad9e;--ln:#2a3b2f;--g:#4ade80;--gl:#173a24;--y:#facc15;--r:#f87171}}
+:root[data-theme="dark"]{--bg:#0f1a13;--card:#18251c;--tx:#e8f2ea;--mut:#98ad9e;--ln:#2a3b2f;--g:#4ade80;--gl:#173a24;--y:#facc15;--r:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.35 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+header{background:#15803d;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.logo{width:40px;height:40px;border-radius:10px;background:#fff;color:#15803d;font-weight:800;display:grid;place-items:center;flex:none}
+header b{display:block;font-size:16px}header small{display:block;font-size:11px;opacity:.9}
+main{max-width:720px;margin:0 auto;padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 2px;font:inherit;cursor:pointer}
+nav button.on{color:var(--g);font-weight:700;border-top:3px solid var(--g)}
+.bi{display:block}.bi small,.bi i{display:block;font-style:normal;font-size:.8em;opacity:.75;font-weight:400}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 8px;color:var(--g)}
+.big{font-size:40px;font-weight:800;line-height:1.1}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;color:#fff;font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{background:var(--bg);border-radius:8px;padding:8px;font-size:12px;color:var(--mut)}.k b{display:block;font-size:15px;color:var(--tx)}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 2px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx)}
+button.p{width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+:root[data-theme="dark"] button.p{color:#0f1a13}
+button.s{padding:5px 9px;border:1px solid var(--ln);border-radius:6px;background:none;color:var(--tx);font:inherit;font-size:12px;cursor:pointer}
+button.d{color:var(--r);border-color:var(--r)}
+.msg{font-size:13px;min-height:18px;margin-top:6px}.err{color:var(--r)}.ok{color:var(--g)}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap;vertical-align:top}th{color:var(--mut);font-weight:600}
+.in{color:var(--g);font-weight:700}.out{color:var(--r);font-weight:700}
+.flow{display:flex;align-items:center;gap:4px;font-size:12px;text-align:center}.flow div{flex:1;background:var(--gl);border-radius:8px;padding:6px 3px}.flow span{color:var(--mut)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:110px}.bars>div{flex:1;text-align:center;font-size:10px;color:var(--mut)}
+.bars .b{display:flex;gap:2px;align-items:flex-end;height:90px}.bars .b i{flex:1;border-radius:3px 3px 0 0;min-height:1px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.tabs{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto}.tabs button{flex:none}.tabs .on{background:var(--g);color:#fff}
+html{background:#15803d;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+input,select,textarea{-webkit-user-select:text;user-select:text;font-size:16px;padding:13px 12px;border-radius:10px}
+header{border-radius:0 0 18px 18px;box-shadow:0 2px 10px rgba(0,0,0,.18);margin-bottom:4px}
+.card{border-radius:16px;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+button{touch-action:manipulation;transition:transform .08s,opacity .15s}
+button:active{transform:scale(.96);opacity:.85}
+button.p{padding:14px;border-radius:12px;font-size:16px;box-shadow:0 3px 8px rgba(21,128,61,.3)}
+button.s{padding:8px 12px;min-height:36px;border-radius:8px}
+nav{box-shadow:0 -2px 12px rgba(0,0,0,.08);border-radius:18px 18px 0 0}
+nav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;padding:8px 2px 6px;border-top:3px solid transparent}
+nav button .ic{font-size:21px;line-height:1.1;filter:grayscale(1);opacity:.6;transition:.15s}
+nav button.on .ic{filter:none;opacity:1;transform:translateY(-2px)}
+nav .bi small{font-size:10px}
+.pg{animation:pg .22s ease-out}@keyframes pg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gauge{height:14px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:12px;border:1px solid var(--ln)}.gauge i{display:block;height:100%;border-radius:99px;transition:width .6s ease}
+.fab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;border:0;border-radius:99px;padding:13px 18px;background:#15803d;color:#fff;font:inherit;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:88%;padding:10px 16px;border-radius:99px;color:#fff;font-size:13px;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:pg .2s}
+:root{--bg:#f2f0ea;--card:#faf9f5;--tx:#26312b;--mut:#5b695f;--ln:#dcd9cf;--g:#3d7561;--gl:#e1ece4;--y:#9a6b17;--r:#a9504a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131a16;--card:#1b241f;--tx:#e3eae5;--mut:#a2b0a7;--ln:#2d3a32;--g:#7fc29b;--gl:#223429;--y:#dfb35a;--r:#e58c84}}
+:root[data-theme="dark"]{--bg:#131a16;--card:#1b241f;--tx:#e3eae5;--mut:#a2b0a7;--ln:#2d3a32;--g:#7fc29b;--gl:#223429;--y:#dfb35a;--r:#e58c84}
+html,header,.fab{background:#3d7561}
+.logo{color:#3d7561}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+.bi small,.bi i{font-size:.9em;opacity:.95;font-weight:500;line-height:1.35}
+nav .bi small{font-size:11px;opacity:.95}
+.pill,button.p,.tabs .on,:root[data-theme="dark"] button.p{color:var(--card)}
+button.p{box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.card{box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.acc{padding:0;overflow:hidden}
+.acch{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;background:none;color:var(--tx);font:inherit;cursor:pointer}
+.lic{font-size:22px;flex:none}
+.chev{transition:transform .2s;color:var(--mut)}.chev.up{transform:rotate(180deg)}
+.locs{border-top:1px solid var(--ln);padding:6px}
+.locb{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:10px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.locb .bi{flex:1}.locb.on{background:var(--gl);font-weight:700}.chk{color:var(--g);font-weight:800}
+.fab.lfab{bottom:calc(138px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--tx);border:1px solid var(--ln);padding:9px 14px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.lpop{position:fixed;right:14px;bottom:calc(184px + env(safe-area-inset-bottom,0px));z-index:7;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.25);min-width:230px}
+body.sp header,body.sp main,body.sp nav{opacity:0}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 38%,#4d8a73,#25483c 72%);color:#fff;text-align:center;padding:24px;transition:opacity .55s ease,transform .55s ease;animation:fo .4s 9s forwards}
+#splash.out{opacity:0;transform:scale(1.07);pointer-events:none}
+#splash svg{animation:pop .75s cubic-bezier(.2,1.4,.4,1) both}
+#splash h1{margin:6px 0 0;font-size:26px;letter-spacing:.08em;display:block;animation:up .6s .35s both}
+#splash .zh{font-size:17px;opacity:.92;animation:up .6s .5s both}
+#splash .sub{font-size:12px;opacity:.75;animation:up .6s .65s both}
+#splash .bar{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:12px}
+#splash .bar i{display:block;height:100%;width:0;background:#7dd3fc;animation:ld 2s .3s ease-out forwards}
+.enter{animation:enter .55s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ld{to{width:100%}}
+@keyframes enter{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fo{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash *,#splash svg,.enter{animation:none!important}}
+nav{overflow:visible}
+.cwrap{flex:none;width:86px;display:flex;justify-content:center}
+.cbtn{flex:none;width:68px;height:68px;margin-top:-30px;padding:0;border-radius:50%;border:4px solid var(--bg);background:#3d7561;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 6px 16px rgba(0,0,0,.32);font:inherit;cursor:pointer;position:relative}
+.cbtn .cic{font-size:25px;line-height:1}.cbtn .cnm{font-size:9px;font-weight:800;line-height:1.1;max-width:58px;overflow:hidden}
+.cbtn::after{content:'';position:absolute;top:1px;right:3px;width:13px;height:13px;border-radius:50%;background:#4ade80;border:2.5px solid var(--bg)}
+.lov{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.38);animation:fi .15s}
+.lpan{position:absolute;left:50%;bottom:calc(108px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92%,350px);background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:10px;box-shadow:0 12px 36px rgba(0,0,0,.35);animation:pu .22s cubic-bezier(.2,1.2,.4,1)}
+.lpan:after{content:'';position:absolute;left:50%;bottom:-9px;width:16px;height:16px;background:var(--card);border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);transform:translateX(-50%) rotate(45deg)}
+.lpan h3{margin:2px 6px 8px;font-size:13px;color:var(--mut);font-weight:600}
+.locb.on{box-shadow:inset 4px 0 0 var(--g)}
+.now{flex:none;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--g);color:var(--card);white-space:nowrap}
+@keyframes fi{from{opacity:0}}
+@keyframes pu{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.92)}}
+header .tt{flex:1;min-width:0}
+.hbtn{flex:none;border:0;border-radius:18px;padding:7px 12px;background:rgba(255,255,255,.2);color:#fff;font:inherit;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;line-height:1.1;cursor:pointer}
+.hbtn span{text-align:left}.hbtn small{display:block;font-size:10px;font-weight:500;opacity:.9}
+.hbtn.g{padding:8px 10px;font-size:16px;background:rgba(255,255,255,.14)}.hbtn[hidden]{display:none}
+:root{--bg:#eef0ec;--card:#f8f7f3;--tx:#2a3531;--mut:#617069;--ln:#d9ded8;--g:#3d7561;--gl:#e2ece6;--y:#98742e;--r:#a9504a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111715;--card:#192220;--tx:#dce4df;--mut:#9aaba3;--ln:#2a3631;--g:#7fb99f;--gl:#203129;--y:#d4b061;--r:#de8a82}}
+:root[data-theme="dark"]{--bg:#111715;--card:#192220;--tx:#dce4df;--mut:#9aaba3;--ln:#2a3631;--g:#7fb99f;--gl:#203129;--y:#d4b061;--r:#de8a82}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+nav{left:0;right:0;margin:0 auto;width:min(calc(100% - 28px),380px);bottom:calc(10px + env(safe-area-inset-bottom,0px));height:56px;padding:0 6px;align-items:center;border:1px solid var(--ln);border-radius:28px;background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+nav button{flex:1;height:42px;padding:0 4px;border:0;border-top:0;border-radius:21px;flex-direction:row;justify-content:center;gap:6px}
+nav button.on{flex:2.4;background:var(--gl);color:var(--g);border-top:0}
+nav button .bi{display:none;text-align:left;font-size:11px;line-height:1.15;white-space:nowrap}
+nav button.on .bi{display:block}
+nav button .ic{font-size:20px;filter:none;opacity:.75}nav button.on .ic{opacity:1;transform:none}
+nav .bi small{font-size:10px}
+.cwrap{width:62px}
+.cbtn{width:54px;height:54px;margin-top:-18px;border-width:4px}
+.cbtn .cic{font-size:21px}.cbtn .cnm{font-size:8px}
+.cbtn::after{width:11px;height:11px;top:2px;right:2px}
+.lpan{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px));border-radius:16px;text-align:center}
+.sov{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;animation:fi .15s}
+.spanel{width:min(100%,520px);max-height:92vh;overflow:auto;background:var(--bg);color:var(--tx);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));animation:su .25s ease-out}
+@keyframes su{from{transform:translateY(40px);opacity:0}}
+header{border-radius:0;box-shadow:none;margin-bottom:0;padding-bottom:4px;padding-left:max(14px,calc((100% - 1100px)/2));padding-right:max(14px,calc((100% - 1100px)/2))}
+.wave{display:block;width:100%;height:30px;margin-top:-1px}.wave path{fill:#3d7561}
+:root{--bl:#3f87a6;--or:#d98a3d;--tl:#3a9d8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bl:#6fb1d1;--or:#e8a35e;--tl:#62c2b3}}
+:root[data-theme="dark"]{--bl:#6fb1d1;--or:#e8a35e;--tl:#62c2b3}
+.dg{display:flex;flex-direction:column;gap:12px}.ca,.cb{display:contents}.dg .card{margin:0}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}
+.narrow{max-width:640px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(150px,46%) 1fr;gap:14px;align-items:center;padding:6px 2px 2px}
+.gauge2{position:relative;max-width:240px;margin:0 auto}
+.gc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.gv{font-size:clamp(26px,8vw,38px);font-weight:800;line-height:1;letter-spacing:-.5px}
+.gu{font-size:12px;color:var(--mut);margin-top:4px}.gp{font-size:11px;color:var(--mut);margin-top:6px;max-width:62%}
+.gbadge{position:absolute;top:-8px;right:-8px;width:64px;height:64px;border-radius:50%;color:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:800;line-height:1.15;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.gbadge .bi{text-align:center}.gbadge .bi small{font-size:10px;opacity:1}
+.gm{text-align:center;font-size:12px;color:var(--mut);margin-top:6px}
+.gan{animation:gdash .9s ease-out}@keyframes gdash{from{stroke-dasharray:0 999}}
+.st{border-left:4px solid var(--c);padding:1px 0 1px 10px;margin-bottom:14px}
+.stl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.stv{font-size:20px;font-weight:800;display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}.stic{font-size:18px}
+.pts{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.pt{flex:1;white-space:nowrap;border:0;background:none;color:var(--mut);font:inherit;padding:8px 10px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:0}
+.pt.on{color:var(--g);font-weight:800;border-bottom-color:var(--g)}
+.rng{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:0 auto 12px;background:var(--card);border:1px solid var(--ln);border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.1);overflow:hidden}
+.rng .d{padding:10px 12px;font-size:13px}.rng i{color:var(--mut);font-style:normal}
+.msr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.ms{border-left:4px solid var(--c);padding:2px 0 2px 8px;font-size:11px;color:var(--mut)}.ms b{display:block;font-size:14px;color:var(--tx);margin-top:2px}
+.bars2{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:8px}
+.bc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bb{display:flex;align-items:flex-end;gap:1px;width:100%;height:calc(100% - 16px)}
+.bb i{flex:1;border-radius:3px 3px 0 0}
+.bc span{font-size:9px;color:var(--mut);height:16px;line-height:16px;white-space:nowrap}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--bl);margin-top:8px}.lg span:last-child{color:var(--mut)}
+@media(min-width:900px){main{max-width:1100px}.dg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}.ca,.cb{display:flex;flex-direction:column;gap:12px}.bars2{height:190px}.hero{grid-template-columns:240px 1fr}}
+#splash .ring{position:relative;width:min(66vw,250px);aspect-ratio:1;animation:pop .75s cubic-bezier(.2,1.4,.4,1) both}
+#splash .ring>svg{position:absolute;inset:0;width:100%;height:100%;animation:none}
+.rtrack{fill:none;stroke:rgba(255,255,255,.18);stroke-width:5}
+.rprog{fill:none;stroke:#7dd3fc;stroke-width:5;stroke-linecap:round;stroke-dasharray:578;stroke-dashoffset:578;transform:rotate(-90deg);transform-origin:100px 100px;animation:rp 2.2s .25s ease-in-out forwards}
+.liq{transform:translateY(205px);animation:rise 2.2s .25s cubic-bezier(.3,.6,.3,1) forwards}
+.wv{animation:wave 1.4s linear infinite}.wv.w2{animation-duration:2s;animation-direction:reverse}
+.rtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;z-index:1}
+#splash .rtxt svg{width:50px;height:50px;animation:none!important;margin-bottom:4px}
+#splash h1{font-size:clamp(15px,4.4vw,19px);line-height:1.2;letter-spacing:.1em;margin:0;animation:up .6s .4s both}
+#splash .rtxt .zh{font-size:14px;margin-top:4px}
+#splash .bar{display:none}
+#splash .pc{font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.9;font-variant-numeric:tabular-nums}
+@keyframes rp{to{stroke-dashoffset:0}}@keyframes rise{to{transform:translateY(25px)}}@keyframes wave{to{transform:translateX(100px)}}
+@media(prefers-reduced-motion:reduce){.rprog{stroke-dashoffset:0}.liq{transform:translateY(25px)}}
+body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+nav{height:60px;width:min(calc(100% - 28px),420px)}
+nav .nb{position:relative;flex:1;height:52px;padding:6px 0 2px;border-radius:14px;flex-direction:column;justify-content:center;gap:1px;background:none;color:var(--mut)}
+nav .nb .ic{font-size:20px;line-height:1;opacity:.7;filter:none}
+nav .nb .bi{display:block;text-align:center;font-size:10px;line-height:1.1;white-space:nowrap}
+nav .nb .bi small{font-size:9px;opacity:.9}
+nav .nb.on{flex:1;background:none;color:var(--g);font-weight:700}
+nav .nb.on .ic{opacity:1}
+nav .nb.on::before{content:'';position:absolute;top:0;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:3px;background:var(--g)}
+nav .cwrap{flex:1;width:auto}
+.lpan{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(102px + env(safe-area-inset-bottom,0px))}
+
+.demo{max-width:1100px;margin:0 auto;padding:2px 14px 0;font-size:11px;text-align:center;color:var(--y);font-weight:700}
+@media print{#splash,.lov,.sov{display:none}nav,.fab,header .x{display:none}}
+</style>
+</head>
+<body class="sp">
+<div id="splash"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="cc"><circle cx="100" cy="100" r="85"/></clipPath></defs><circle class="rtrack" cx="100" cy="100" r="92"/><circle class="rprog" cx="100" cy="100" r="92"/><g clip-path="url(#cc)"><g class="liq"><path class="wv" d="M-100 0q25 -12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V230H-100Z" fill="rgba(251,191,36,.34)"/><path class="wv w2" d="M-100 6q25 12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V230H-100Z" fill="rgba(125,211,252,.28)"/></g></g></svg><div class="rtxt"><svg viewBox="0 0 120 120" width="50" height="50" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#fff" opacity=".13"/><path d="M44 16C44 16 21 45 21 64a23 23 0 0 0 46 0C67 45 44 16 44 16z" fill="#7dd3fc"/><path d="M32 63a12 12 0 0 0 9 12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".85"/><rect x="64" y="46" width="28" height="44" rx="5" fill="#fbbf24"/><rect x="69" y="52" width="18" height="13" rx="2.5" fill="#25483c"/><path d="M92 54h5a5 5 0 0 1 5 5v19a3.5 3.5 0 0 1-7 0V68" stroke="#fbbf24" stroke-width="4.5" fill="none" stroke-linecap="round"/><rect x="60" y="90" width="36" height="7" rx="3.5" fill="#fbbf24"/></svg><h1>PUSAT<br>PELAYANAN<br>AIR</h1><div class="zh">供水服务中心</div></div></div><div class="sub">PPA Fuel Management</div><div class="pc" id="pc">0%</div></div>
+<header><div class="logo" id="logo">PPA</div><div class="tt"><b>PPA Fuel Management</b><small id="lok" style="font-weight:700;letter-spacing:.03em;opacity:1"></small><small>Sistem Monitoring Pasokan &amp; Penggunaan BBM Solar</small><small>PPA 燃油供应与使用监控系统</small></div><button id="hin" class="hbtn" aria-label="Tambah fuel masuk">＋⛽<span>Masuk<small>入库</small></span></button><button id="hadm" class="hbtn g" hidden aria-label="Admin">⚙</button></header>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V14C1080 66 620 -10 0 38Z"/></svg>
+<div class="demo">MODE DEMO · 演示模式 — data contoh, tidak tersimpan permanen / 示例数据，不会永久保存</div>
+<main id="m"></main>
+<nav id="nav"></nav>
+<script>
+const DEMO=(()=>{
+ const store={},subs=[],blobs={};window.DB_BLOBS=blobs;let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
+ const colOf=p=>p.split('/')[0],emit=c=>subs.filter(s=>s.c===c).forEach(s=>s.f());
+ const docs=c=>Object.keys(store).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>({...store[k]})}));
+ const day=864e5,now=Date.now();
+ const U=[['DT-01','Dump Truck'],['EX-02','Excavator'],['WL-03','Wheel Loader'],['GS-04','Genset'],['PM-05','Pompa Air'],['LV-06','Light Vehicle']],O=[['Andi Saputra','PPA-101','Driver'],['Budi Santoso','PPA-102','Operator'],['Sari Dewi','PPA-103','Operator'],['Rahmat Hidayat','PPA-104','Driver'],['Yusuf Ali','PPA-105','Mekanik']];
+ [['',2000,20000],['bd_',1500,12000],['km8_',2500,15000],['hj_',1200,10000]].forEach(([pre,min,cap])=>{
+  store[pre+'settings/main']={min,cap};
+  U.forEach((u,i)=>store[pre+'units/u'+i]={no:u[0],jenis:u[1],kodeP:'PPA',kode:'U'+(i+1),active:true});
+  O.forEach((o,i)=>store[pre+'ops/o'+i]={name:o[0],idc:o[1],jab:o[2],active:true});
+  [[29,5000],[21,4000],[12,6000],[5,3000]].forEach(([d,l],i)=>{const ts=now-d*day+8*36e5-now%day;store[pre+'tx_in/i'+i]={liters:l,ts,at:new Date(ts).toISOString(),ref:pick(['Hendra','Wei Zhang','Pak Joko']),note:'Pengiriman tangki'}});
+  for(let d=30;d>=0;d--)for(let k=0;k<1+Math.floor(rnd()*2);k++){const u=Math.floor(rnd()*U.length),o=Math.floor(rnd()*O.length),ts=now-d*day-Math.floor(rnd()*9*36e5);if(ts>now)continue;
+   store[pre+'tx_out/o'+d+'_'+k]={liters:Math.round(40+rnd()*220),ts,at:new Date(ts).toISOString(),unitNo:U[u][0],unitId:'u'+u,opId:'o'+o,opName:O[o][0],note:pick(['Operasional','Pengisian harian','Angkut material','Pompa air'])}}});
+ const db={collection:c=>({onSnapshot:cb=>{const s={c,f:()=>cb({docs:docs(c)})};subs.push(s);setTimeout(s.f,40);return()=>{const i=subs.indexOf(s);i>=0&&subs.splice(i,1)}}}),
+  doc:p=>({onSnapshot:cb=>{const s={c:colOf(p),f:()=>cb({exists:!!store[p],data:()=>({...store[p]})})};subs.push(s);setTimeout(s.f,40);return()=>{const i=subs.indexOf(s);i>=0&&subs.splice(i,1)}},
+   set:async o=>{store[p]=JSON.parse(JSON.stringify(o));emit(colOf(p))},update:async o=>{store[p]={...(store[p]||{}),...o};emit(colOf(p))},delete:async()=>{delete store[p];emit(colOf(p))}})};
+ const m={user:{isOwner:async()=>true,canEdit:async()=>true},db,downloads:null,assets:{upload:async b=>{const id='d'+Date.now().toString(36);blobs[id]=URL.createObjectURL(b);return{id}}}};
+ return{use:async n=>m[n]||null}})();
+const $=id=>document.getElementById(id);
+(()=>{const sp=$('splash');if(!sp)return;const pc=$('pc'),t0=performance.now(),tick=n=>{const q=Math.min(1,(n-t0)/2200);pc.textContent=Math.round(q*100)+'%';if(q<1&&!sp.classList.contains('out'))requestAnimationFrame(tick)};requestAnimationFrame(tick);const done=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');document.body.classList.remove('sp');[$('m'),$('nav'),document.querySelector('header')].forEach(el=>{el.classList.add('enter');el.addEventListener('animationend',()=>el.classList.remove('enter'),{once:true})});setTimeout(()=>sp.remove(),650)};setTimeout(done,2400);sp.onclick=done})();
+const S={tx_in:[],tx_out:[],units:[],ops:[],set:{},audit:[],ready:{},admin:false,tab:'dash',per:'month',page:0,q:'',ty:'',from:'',to:'',edit:null,sub:'unit'};
+let db=null,dl=null,dirty=false;
+const LOCS=[{id:'km6',ic:'💧',short:'KM6',name:'PENYEDIAAN AIR KM6',zh:'KM6 供水',pre:''},{id:'bendungan',ic:'🌊',short:'BENDUNGAN',name:'BENDUNGAN',zh:'水坝',pre:'bd_'},{id:'km8',ic:'💧',short:'KM8',name:'PENYEDIAAN AIR KM8',zh:'KM8 供水',pre:'km8_'},{id:'hengjaya',ic:'🏭',short:'HENGJAYA',name:'HENGJAYA',zh:'',pre:'hj_'}];
+const Ln=l=>l.zh&&l.zh!==l.name?l.name+' · '+l.zh:l.name;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ppa:'+S.lid+':'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const lockedOut=()=>!S.admin&&!!S.set.pin&&lsGet('pin_'+S.lid)!==S.set.pin;
+function locList(){return LOCS.map(l=>{const on=l.id===S.lid;return h('button',{cls:'locb'+(on?' on':''),on:{onclick:()=>{navigator.vibrate&&navigator.vibrate(8);try{location.hash=l.id}catch(e){}go(l.id);S.pop=0;render();renderPop()}}},h('span',{cls:'lic'},l.ic),bi(l.name,l.zh||''),on?h('span',{cls:'now'},'✓ AKTIF · 当前'):'')})}
+function renderPop(){document.querySelectorAll('.lov').forEach(e=>e.remove());if(!S.pop)return;
+ const ov=h('div',{cls:'lov',on:{onclick:e=>{if(e.target===ov){S.pop=0;renderPop()}}}},h('div',{cls:'lpan'},h('h3',{},'📍 Pilih Lokasi Fuel · 选择油料地点'),locList()));document.body.append(ov)}
+function vLock(){const P=h('input',{type:'password',placeholder:'PIN lokasi / 地点密码',autocomplete:'off'});
+ return h('div',{cls:'card'},h('h2',{},bi('Input Solar Keluar','出库登记')),h('div',{cls:'k',style:'margin-bottom:8px'},L().ic+' '+Ln(L())),h('div',{style:'margin-bottom:8px'},bi('🔒 Lokasi ini dikunci. Masukkan PIN dari admin.','此地点已锁定，请输入管理员提供的密码。')),P,
+  h('button',{cls:'p',on:{onclick:async()=>{const v=await sha(P.value.trim());if(v===S.set.pin){lsSet('pin_'+S.lid,v);toast('Terbuka / 已解锁',1);render()}else toast('PIN salah / 密码错误',0)}}},bi('Buka / 解锁','')))}
+function pinCard(){const P=h('input',{type:'text',placeholder:'PIN baru / 新密码 (min 4)',maxlength:'20',autocomplete:'off'});
+ return h('div',{cls:'card'},h('h2',{},bi('PIN Input Lokasi','地点录入密码')),h('div',{cls:'k'},S.set.pin?'🔒 PIN aktif / 已设置密码':'⚠️ Belum ada PIN: semua operator bisa input / 未设置密码，所有操作员都可录入'),
+  h('div',{style:'font-size:12px;color:var(--mut);margin:8px 0'},'Berikan PIN hanya ke pekerja '+Ln(L())+'. Gunakan 6 karakter atau lebih. / 只发给该地点员工，建议6位以上。'),P,
+  h('button',{cls:'p',on:{onclick:async()=>{const v=P.value.trim();if(v.length<4)return toast('Min. 4 karakter / 至少4位',0);try{await db.doc('settings/main').set({...S.set,pin:await sha(v)});log('set pin',L().id);P.value='';toast('PIN tersimpan / 已保存',1)}catch(e){toast('Gagal / 失败',0)}}}},'Simpan PIN / 保存'),
+  S.set.pin?h('button',{cls:'s d',style:'margin-top:8px',on:{onclick:async()=>{try{await db.doc('settings/main').set({...S.set,pin:''});log('clear pin',L().id)}catch(e){}}}},'Hapus PIN / 删除密码'):'')}
+S.lid=(LOCS.find(l=>l.id===location.hash.slice(1))||LOCS[0]).id;
+const L=()=>LOCS.find(l=>l.id===S.lid)||LOCS[0],curLoc=L;
+let un=[];
+function start(){un.forEach(f=>{try{f()}catch(e){}});un=[];Object.assign(S,{tx_in:[],tx_out:[],units:[],ops:[],set:{},audit:[],ready:{in:0,out:0}});render();
+ const sub=(c,k)=>un.push(db.collection(c).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));S.ready[k]=1;render()},()=>{}));
+ sub('tx_in','tx_in');sub('tx_out','tx_out');sub('units','units');sub('ops','ops');
+ un.push(db.collection('tx_in').onSnapshot(()=>{S.ready.in=1;render()}));un.push(db.collection('tx_out').onSnapshot(()=>{S.ready.out=1;render()}));
+ un.push(db.doc('settings/main').onSnapshot(s=>{S.set=s.exists?s.data():{};S.ready.set=1;render()}));
+ if(S.admin)sub('audit','audit')}
+function go(id){if(!db||id===S.lid||!LOCS.find(l=>l.id===id))return;S.lid=id;S.edit=null;S.page=0;S.q='';S.from='';S.to='';S.ty='';S.sub='unit';S.acc=0;S.pop=0;$('lok').textContent=Ln(L());start()}
+
+const nI=n=>Math.round(n*10)/10,fI=n=>nI(n).toLocaleString('id-ID'),fZ=n=>nI(n).toLocaleString('en-US');
+const fd=t=>{try{return new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+const loc=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function h(t,a,...c){const e=document.createElement(t);for(const k in a||{}){k==='on'?Object.assign(e,a[k]):k==='cls'?e.className=a[k]:e.setAttribute(k,a[k])}c.flat().forEach(x=>x!=null&&e.append(x));return e}
+const bi=(a,z)=>h('span',{cls:'bi'},a,h('small',{},z));
+const lit=n=>h('span',{cls:'bi'},fI(n)+' L',h('small',{},fZ(n)+' 升'));
+const T={dash:['Beranda','首页'],out:['Solar Keluar','出库'],hist:['Riwayat','记录'],adm:['Admin','管理']};
+const ZH={ok:['Tersimpan.','已保存。'],bad:['Gagal menyimpan','保存失败'],lit:['Isi liter > 0.','请输入大于0的升数。'],stk:['Stok tidak cukup.','库存不足。'],need:['Lengkapi unit dan operator aktif.','请选择有效的设备和操作员。'],del:['Hapus?','删除？']};
+function toast(t,ok){const o=document.querySelector('.toast');o&&o.remove();const e=h('div',{cls:'toast',style:'background:'+(ok?'#3d7561':'#a9504a')},t);document.body.append(e);navigator.vibrate&&navigator.vibrate(ok?15:[30,40,30]);setTimeout(()=>e.remove(),2600)}
+function say(id,k,ok){const e=$(id);const m=ZH[k]||[k,k];const t=m[0]+' / '+m[1];if(e){e.className='msg '+(ok?'ok':'err');e.textContent=t}toast(t,ok)}
+async function log(a,d){try{await db.doc('audit/'+uid()).set({ts:Date.now(),a,d:String(d||'').slice(0,200)})}catch(e){}}
+
+async function exportXlsx(list,btn){
+ if(!window.ExcelJS)return toast('Export Excel tersedia di versi asli / 正式版可导出',0);
+ btn.disabled=true;const o=btn.innerHTML;btn.textContent='Membuat Excel… / 生成中…';
+ try{
+  const lo=L(),wb=new ExcelJS.Workbook();wb.creator='PPA Fuel Management';
+  const G='FF3D7561',bd={style:'thin',color:{argb:'FFCFD9CF'}},B={top:bd,left:bd,bottom:bd,right:bd};
+  const hs=(c)=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:G}};c.alignment={wrapText:true,vertical:'middle',horizontal:'center'};c.border=B};
+  const fl=s=>s?new Date(s).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'…';
+  const per=(S.from||S.to)?fl(S.from)+' – '+fl(S.to):'Semua / 全部';
+  const ti=list.filter(x=>x.t==='in').reduce((a,x)=>a+x.liters,0),to=list.filter(x=>x.t==='out').reduce((a,x)=>a+x.liters,0);
+  const ws=wb.addWorksheet('Laporan 报告',{views:[{state:'frozen',ySplit:8}]});
+  ws.columns=[6,20,12,14,22,22,14,16,32,20].map(width=>({width}));
+  ws.mergeCells('A1:J1');ws.getCell('A1').value='PPA Fuel Management — '+Ln(lo);ws.getCell('A1').font={bold:true,size:16,color:{argb:G}};
+  ws.mergeCells('A2:J2');ws.getCell('A2').value='LAPORAN BBM SOLAR · 柴油使用与供应报告';ws.getCell('A2').font={bold:true,size:12};
+  ws.mergeCells('A3:J3');ws.getCell('A3').value='Periode / 期间: '+per+'      Dicetak / 打印时间: '+fd(Date.now());
+  ws.getRow(5).height=34;
+  [['Stok Saat Ini\n当前库存',stock(),2],['Total Masuk\n总入库',ti,4],['Total Keluar\n总出库',to,6],['Transaksi\n交易笔数',list.length,8]].forEach(([lb,v,c])=>{
+   const a=ws.getCell(5,c),b=ws.getCell(6,c);a.value=lb;a.font={bold:true,color:{argb:'FF444444'}};a.alignment={wrapText:true,vertical:'middle'};a.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEEF3EE'}};
+   b.value=v;b.numFmt=c===8?'0':'#,##0.0" L"';b.font={bold:true,size:14,color:{argb:G}};b.alignment={horizontal:'left'};b.fill=a.fill});
+  ws.getRow(8).height=38;
+  ['No\n序号','Tanggal\n日期','Jenis\n类型','Unit\n设备','Operator\n操作员','Penanggung Jawab\n负责人','Liter\n升','Stok Setelah\n交易后库存','Keterangan\n备注','Foto\n照片'].forEach((t,i)=>{const c=ws.getCell(8,i+1);c.value=t;hs(c)});
+  const SN='Foto Struk 小票',phs=[];let r=9;
+  list.forEach((x,i)=>{
+   const isIn=x.t==='in',row=ws.getRow(r);
+   row.values=[i+1,new Date(x.ts-new Date(x.ts).getTimezoneOffset()*6e4),isIn?'Masuk\n入库':'Keluar\n出库',x.unitNo||'',x.opName||'',isIn?(x.ref||''):'',isIn?x.liters:-x.liters,x.after,x.note||'',''];
+   if(x.photo){phs.push(x);row.getCell(10).value={text:'Foto #'+phs.length+' / 照片 #'+phs.length,hyperlink:"#'"+SN+"'!A"+(phs.length+2)};row.getCell(10).font={color:{argb:'FF1D4ED8'},underline:true}}
+   row.getCell(2).numFmt='dd/mm/yyyy hh:mm';row.getCell(7).numFmt='#,##0.0;[Red]-#,##0.0';row.getCell(8).numFmt='#,##0.0';
+   row.getCell(3).font={bold:true,color:{argb:isIn?'FF2F6B52':'FFA9504A'}};
+   for(let c=1;c<=10;c++){const k=row.getCell(c);k.border=B;k.alignment={wrapText:true,vertical:'top'}}
+   r++});
+  const ps=wb.addWorksheet(SN);
+  ps.columns=[6,20,12,22,32,48].map(width=>({width}));
+  ps.mergeCells('A1:F1');ps.getCell('A1').value='Lampiran Foto Struk · 小票照片附件 — '+lo.name;ps.getCell('A1').font={bold:true,size:14,color:{argb:G}};
+  ['No\n序号','Tanggal\n日期','Liter\n升','Penanggung Jawab\n负责人','Keterangan\n备注','Foto Struk\n小票照片'].forEach((t,i)=>{const c=ps.getCell(2,i+1);c.value=t;hs(c)});
+  ps.getRow(2).height=34;
+  const getImg=id=>new Promise(res=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=m.naturalWidth;c.height=m.naturalHeight;c.getContext('2d').drawImage(m,0,0);res({b64:c.toDataURL('image/jpeg',.85),w:c.width,h:c.height})};m.onerror=()=>res(null);m.src=(window.DB_BLOBS[id]||'')});
+  if(!phs.length){ps.getCell('A3').value='Tidak ada foto / 暂无照片'}
+  for(let i=0;i<phs.length;i++){const x=phs[i],rr=i+3,row=ps.getRow(rr);
+   row.values=[i+1,new Date(x.ts-new Date(x.ts).getTimezoneOffset()*6e4),x.liters,x.ref||'',x.note||'',''];row.height=240;
+   row.getCell(2).numFmt='dd/mm/yyyy hh:mm';row.getCell(3).numFmt='#,##0.0';
+   for(let c=1;c<=6;c++){const k=row.getCell(c);k.border=B;k.alignment={wrapText:true,vertical:'top'}}
+   const im=await getImg(x.photo);
+   if(im){const id=wb.addImage({base64:im.b64,extension:'jpeg'}),sc=Math.min(330/im.w,310/im.h,1);ps.addImage(id,{tl:{col:5,row:rr-1},ext:{width:im.w*sc,height:im.h*sc}})}
+   else row.getCell(6).value='(foto gagal dimuat / 照片加载失败)'}
+  const buf=await wb.xlsx.writeBuffer();
+  await dl.save({filename:'ppa-fuel-'+lo.id+'-laporan.xlsx',data:new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+ }catch(e){toast('Gagal membuat Excel / Excel生成失败',0)}
+ btn.disabled=false;btn.innerHTML=o}
+async function shrink(f){const im=await createImageBitmap(f);const sc=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+function showPhoto(id){const o=h('div',{style:'position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px',on:{onclick:()=>o.remove()}},h('img',{src:(window.DB_BLOBS[id]||''),style:'max-width:100%;max-height:100%;border-radius:8px'}));document.body.append(o)}
+// ledger: ascending running balance
+function ledger(){const all=[...S.tx_in.map(x=>({...x,t:'in'})),...S.tx_out.map(x=>({...x,t:'out'}))].sort((a,b)=>a.ts-b.ts);let s=0;all.forEach(x=>{s+=x.t==='in'?x.liters:-x.liters;x.after=s});return all}
+const stock=()=>S.tx_in.reduce((a,x)=>a+x.liters,0)-S.tx_out.reduce((a,x)=>a+x.liters,0);
+function inPer(ts,p){const n=new Date(),d=new Date(ts),sd=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate());
+  if(p==='all')return true;if(p==='today')return sd(d)-sd(n)===0;
+  if(p==='week'){const w=sd(n);w.setDate(w.getDate()-((w.getDay()+6)%7));return d>=w}
+  if(p==='month')return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();
+  if(p==='prev'){const pm=new Date(n.getFullYear(),n.getMonth()-1,1);return d.getMonth()===pm.getMonth()&&d.getFullYear()===pm.getFullYear()}return true}
+
+function recap(kind,list){const m={};list.forEach(x=>{const k=kind==='op'?x.opName:x.unitNo;const r=m[k]=m[k]||{n:0,l:0,last:0};r.n++;r.l+=x.liters;r.last=Math.max(r.last,x.ts)});
+  const t=h('table',{},h('tr',{},...[['Nama','名称'],['Isi','次数'],['Total','总量'],['Rata²','平均'],['Terakhir','最近']].map(c=>h('th',{},bi(...c)))));
+  Object.entries(m).sort((a,b)=>b[1].l-a[1].l).forEach(([k,r])=>t.append(h('tr',{},h('td',{},k),h('td',{},String(r.n)),h('td',{},lit(r.l)),h('td',{},lit(r.l/r.n)),h('td',{},fd(r.last)))));
+  return h('div',{cls:'sc'},Object.keys(m).length?t:h('div',{},'—'))}
+
+function range(p){const n=new Date(),d0=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate());let a,b;
+ if(p==='today'){a=d0(n);b=a}
+ else if(p==='week'){a=d0(n);a.setDate(a.getDate()-((a.getDay()+6)%7));b=new Date(a);b.setDate(b.getDate()+6)}
+ else if(p==='month'){a=new Date(n.getFullYear(),n.getMonth(),1);b=new Date(n.getFullYear(),n.getMonth()+1,0)}
+ else if(p==='prev'){a=new Date(n.getFullYear(),n.getMonth()-1,1);b=new Date(n.getFullYear(),n.getMonth(),0)}
+ else{const ts=[...S.tx_in,...S.tx_out].map(x=>x.ts);a=ts.length?d0(new Date(Math.min(...ts))):d0(n);b=d0(n)}
+ return[a,b]}
+const fdd=d=>d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+function buckets(p){let[a,b]=range(p);const mo=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()+1;
+ if(p==='all'&&mo>24)a=new Date(b.getFullYear(),b.getMonth()-23,1);
+ const n=p==='today'?24:p==='all'?Math.min(24,mo):Math.round((b-a)/864e5)+1,B=[];
+ for(let i=0;i<n;i++){let l='';
+  if(p==='today')l=i%3===0?String(i):'';
+  else if(p==='week')l=['Sen','Sel','Rab','Kam','Jum','Sab','Min'][i];
+  else if(p==='all'){const d=new Date(a.getFullYear(),a.getMonth()+i,1);l=n<=12||i%2===0?d.toLocaleDateString('id-ID',{month:'short'}):''}
+  else l=(i+1)%5===0||i===0?String(i+1):'';
+  B.push({l,i:0,o:0})}
+ const idx=ts=>{const d=new Date(ts);if(p==='today')return d.getHours();if(p==='all')return(d.getFullYear()-a.getFullYear())*12+d.getMonth()-a.getMonth();return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-a)/864e5)};
+ S.tx_in.forEach(x=>{if(!inPer(x.ts,p))return;const k=idx(x.ts);if(B[k])B[k].i+=x.liters});
+ S.tx_out.forEach(x=>{if(!inPer(x.ts,p))return;const k=idx(x.ts);if(B[k])B[k].o+=x.liters});
+ return B}
+function chart(p){const B=buckets(p),mx=Math.max(1,...B.flatMap(x=>[x.i,x.o])),ht=v=>v?Math.max(3,v/mx*100):0;
+ return h('div',{},h('div',{cls:'bars2'},...B.map(x=>h('div',{cls:'bc',title:'+'+fI(x.i)+' / −'+fI(x.o)+' L'},h('div',{cls:'bb'},h('i',{style:'background:var(--bl);height:'+ht(x.i)+'%'}),h('i',{style:'background:var(--or);height:'+ht(x.o)+'%'})),h('span',{},x.l)))),
+  h('div',{cls:'lg'},h('span',{},'■ Masuk 入库'),h('span',{style:'color:var(--or)'},'■ Keluar 出库'),h('span',{style:'margin-left:auto'},'maks. '+fI(mx)+' L')))}
+function vDash(){
+ const s=stock(),min=+S.set.min||0,cap=+S.set.cap||0,peak=Math.max(1,...ledger().map(x=>x.after)),ref=cap>0?cap:peak,pct=Math.max(0,Math.min(1,s/ref));
+ const col=s<=min?'var(--r)':s<=min*1.5?'var(--y)':'var(--g)',st=s<=min?['KRITIS','危急']:s<=min*1.5?['RENDAH','偏低']:['AMAN','安全'];
+ const ti=S.tx_in.reduce((a,x)=>a+x.liters,0),to=S.tx_out.reduce((a,x)=>a+x.liters,0),ready=S.ready.in&&S.ready.out;
+ const R=72,C=2*Math.PI*R,g=h('div',{cls:'gauge2'});
+ g.innerHTML='<svg viewBox="0 0 180 180" width="100%" aria-hidden="true"><circle cx="90" cy="90" r="'+R+'" fill="none" style="stroke:var(--ln)" stroke-width="20"/><circle class="'+(S.anim?'gan':'')+'" cx="90" cy="90" r="'+R+'" fill="none" style="stroke:'+col+'" stroke-width="20" stroke-linecap="round" stroke-dasharray="'+(ready?C*pct:0)+' '+C+'" transform="rotate(-90 90 90)"/></svg>';
+ g.append(h('div',{cls:'gc'},h('div',{cls:'gv'},ready?fI(s):'–'),h('div',{cls:'gu'},'Liter · 升'),h('div',{cls:'gp'},ready?Math.round(pct*100)+'% '+(cap>0?'kapasitas / 容量':'puncak / 峰值'):'')),h('div',{cls:'gbadge',style:'background:'+col},bi(...st)));
+ const si=(c,ic,a,z,v)=>h('div',{cls:'st',style:'--c:var(--'+c+')'},h('div',{cls:'stl'},bi(a,z)),h('div',{cls:'stv'},h('span',{cls:'stic'},ic),v));
+ const hero=h('div',{cls:'hero o1'},h('div',{},g,min?h('div',{cls:'gm'},'Minimum '+fI(min)+' L'):''),h('div',{},si('bl','📥','Total Masuk','总入库',fI(ti)+' L'),si('or','📤','Total Keluar','总出库',fI(to)+' L'),si('tl','🧾','Pengisian','加油次数',S.tx_out.length+'x')));
+ const P=[['today','Hari','今天'],['week','Minggu','本周'],['month','Bulan','本月'],['prev','Bln lalu','上月'],['all','Semua','全部']],[ra,rb]=range(S.per);
+ const pin=S.tx_in.filter(x=>inPer(x.ts,S.per)),pout=S.tx_out.filter(x=>inPer(x.ts,S.per)),sm=a=>a.reduce((t,x)=>t+x.liters,0);
+ const ms=(c,a,z,v)=>h('div',{cls:'ms',style:'--c:var(--'+c+')'},bi(a,z),h('b',{},v));
+ const period=h('div',{cls:'card o2'},h('div',{cls:'pts'},...P.map(([v,a,z])=>h('button',{cls:'pt'+(S.per===v?' on':''),on:{onclick:()=>{S.per=v;render()}}},bi(a,z)))),
+  h('div',{cls:'rng'},h('span',{cls:'d'},fdd(ra)),h('i',{},'—'),h('span',{cls:'d'},fdd(rb)),h('span',{cls:'d'},'📅')),
+  h('div',{cls:'msr'},ms('bl','Masuk','入库',fI(sm(pin))+' L'),ms('or','Keluar','出库',fI(sm(pout))+' L'),ms('tl','Pengisian','加油',pout.length+'x')),chart(S.per));
+ const cnt=p=>S.tx_out.filter(x=>inPer(x.ts,p)).length,sum=p=>sm(S.tx_out.filter(x=>inPer(x.ts,p)));
+ const usage=h('div',{cls:'card o3'},h('h2',{},bi('Penggunaan','使用量')),h('div',{cls:'grid'},...[['today','Hari ini','今天'],['week','Minggu ini','本周'],['month','Bulan ini','本月']].map(([p,a,z])=>h('div',{cls:'k'},bi(a,z),h('b',{},cnt(p)+'x · '+fI(sum(p))+' L')))));
+ const last=[...S.tx_out].sort((a,b)=>b.ts-a.ts)[0];
+ const lastC=h('div',{cls:'card o6'},h('h2',{},bi('Terakhir','最近一次')),last?h('div',{},h('b',{},last.unitNo+' · '+last.opName+' · '+fI(last.liters)+' L'),h('div',{style:'color:var(--mut);font-size:13px'},fd(last.ts))):h('div',{style:'color:var(--mut)'},'—'));
+ const flow=h('div',{cls:'card o5'},h('h2',{},bi('Alur BBM','燃油流程')),h('div',{cls:'flow'},h('div',{},bi('Solar Masuk','燃油入库'),h('b',{},fI(ti)+' L')),h('span',{},'→'),h('div',{},bi('Tangki','储油罐'),h('b',{},fI(s)+' L')),h('span',{},'→'),h('div',{},bi('Solar Keluar','燃油出库'),h('b',{},fI(to)+' L')),h('span',{},'→'),h('div',{},bi('Unit & Operator','设备与操作员'),h('b',{},S.units.filter(u=>u.active!==false).length+' / '+S.ops.filter(o=>o.active!==false).length))));
+ const PL={today:'Hari ini',week:'Minggu ini',month:'Bulan ini',prev:'Bulan lalu',all:'Semua'};
+ const rec=h('div',{cls:'card o4'},h('h2',{},bi('Rekap · '+PL[S.per],'汇总')),h('b',{},bi('Per Operator','按操作员')),recap('op',pout),h('b',{},bi('Per Unit','按设备')),recap('unit',pout));
+ return h('div',{cls:'dg'},h('div',{cls:'ca'},hero,flow,lastC,usage),h('div',{cls:'cb'},period,rec))}
+
+function vOut(){if(!S.admin&&!S.ready.set)return h('div',{cls:'card'},'Memuat… / 加载中…');if(lockedOut())return vLock();
+  const au=S.units.filter(u=>u.active!==false),ao=S.ops.filter(o=>o.active!==false);
+  const dl2=h('datalist',{id:'ul'},au.map(u=>h('option',{value:u.no})));
+  const ud=h('div',{cls:'k'},'—'),od=h('div',{cls:'k'},'—');
+  const sel=h('select',{id:'fo'},h('option',{value:''},'— Operator / 操作员 —'),ao.map(o=>h('option',{value:o.id},o.name)));
+  const un=h('input',{id:'fu',list:'ul',placeholder:'Nomor Unit / 设备编号',autocomplete:'off'});
+  const upd=()=>{const u=au.find(x=>x.no===un.value),o=ao.find(x=>x.id===sel.value);ud.textContent=u?`${u.no} · ${u.jenis||'-'} · ${u.kodeP||'-'} · ${u.kode||'-'}`:'—';od.textContent=o?`${o.name} · ID ${o.idc||'-'} · ${o.jab||'-'}`:'—'};
+  un.oninput=upd;sel.onchange=upd;
+  const L=h('input',{id:'fl',type:'number',inputmode:'decimal',min:'0',step:'0.1'}),D=h('input',{type:'datetime-local',value:loc()}),N=h('input',{maxlength:'80'});
+  const go=h('button',{cls:'p',on:{onclick:async()=>{
+    const u=au.find(x=>x.no===un.value),o=ao.find(x=>x.id===sel.value),l=parseFloat(L.value);
+    if(!u||!o)return say('mo','need');if(!(l>0))return say('mo','lit');if(l>stock())return say('mo','stk');
+    go.disabled=true;try{const t=new Date(D.value||Date.now());await db.doc('tx_out/'+uid()).set({liters:l,ts:t.getTime(),at:t.toISOString(),unitNo:u.no,unitId:u.id,opId:o.id,opName:o.name,note:N.value.trim()});L.value='';N.value='';D.value=loc();say('mo','ok',1)}catch(e){say('mo','bad')}go.disabled=false}}},bi('Simpan Solar Keluar','保存出库'));
+  return h('div',{cls:'card'},dl2,h('h2',{},bi('Input Solar Keluar','出库登记')),h('div',{cls:'k',style:'margin-bottom:6px'},curLoc().ic+' '+Ln(curLoc())),h('label',{},'Unit / 设备'),un,ud,h('label',{},'Operator / 操作员'),sel,od,h('label',{},'Liter / 升'),L,h('label',{},'Tanggal & Jam / 日期时间'),D,h('label',{},'Keperluan / 用途'),N,go,h('div',{id:'mo',cls:'msg'}))}
+
+function vHist(){
+  let all=ledger().reverse();const q=S.q.toLowerCase();
+  all=all.filter(x=>(!S.ty||x.t===S.ty)&&(!S.from||x.ts>=new Date(S.from).getTime())&&(!S.to||x.ts<=new Date(S.to).getTime()+864e5)&&(!q||[x.unitNo,x.opName,x.note,x.ref].join(' ').toLowerCase().includes(q)));
+  const pg=20,pages=Math.max(1,Math.ceil(all.length/pg));S.page=Math.min(S.page,pages-1);
+  const rows=all.slice(S.page*pg,S.page*pg+pg);
+  const th=h('tr',{},...[['Tanggal','日期'],['Jenis','类型'],['Unit','设备'],['Operator','操作员'],['Liter','升'],['Stok','库存'],['Ket.','备注'],...(S.admin&&S.auth?[['','']]:[])].map(c=>h('th',{},bi(...c))));
+  const tb=h('table',{},th);
+  rows.forEach(x=>{const col=x.t==='in'?'tx_in':'tx_out';
+    tb.append(h('tr',{},h('td',{},fd(x.ts)),h('td',{cls:x.t},x.t==='in'?bi('Masuk','入库'):bi('Keluar','出库')),h('td',{},x.unitNo||'—'),h('td',{},x.opName||'—'),h('td',{cls:x.t},(x.t==='in'?'+':'−'),lit(x.liters)),h('td',{},lit(x.after)),h('td',{},(x.ref?'PJ/负责人: '+x.ref+' ':'')+(x.note||''),x.photo?h('button',{cls:'s',style:'margin-left:6px',on:{onclick:()=>showPhoto(x.photo)}},'📷'):''),
+     S.admin&&S.auth?h('td',{},h('button',{cls:'s',on:{onclick:()=>{S.edit={col,id:x.id,l:x.liters,n:x.note||''};render()}}},'✎'),' ',h('button',{cls:'s d',on:{onclick:async e=>{const b=e.target;if(!b.dataset.c){b.dataset.c=1;b.textContent=ZH.del.join(' ');return}try{await db.doc(col+'/'+x.id).delete();log('delete '+col,x.liters+' L '+(x.unitNo||''))}catch(er){}}}},'🗑')):''))});
+  const ed=S.edit?h('div',{cls:'card'},h('h2',{},bi('Edit Transaksi','编辑记录')),h('label',{},'Liter / 升'),h('input',{id:'el',type:'number',step:'0.1',value:S.edit.l}),h('label',{},'Keterangan / 备注'),h('input',{id:'en',value:S.edit.n}),
+    h('div',{cls:'row'},h('button',{cls:'p',on:{onclick:async()=>{const l=parseFloat($('el').value);if(!(l>0))return;try{await db.doc(S.edit.col+'/'+S.edit.id).update({liters:l,note:$('en').value.trim()});log('edit '+S.edit.col,S.edit.l+'→'+l)}catch(e){}S.edit=null;render()}}},'Simpan / 保存'),h('button',{cls:'p',style:'background:var(--mut)',on:{onclick:()=>{S.edit=null;render()}}},'Batal / 取消'))):'';
+  const f=(k,ph,tp)=>h('input',{type:tp||'text',placeholder:ph,value:S[k],on:{onchange:e=>{S[k]=e.target.value;S.page=0;render()}}});
+  const ty=h('select',{on:{onchange:e=>{S.ty=e.target.value;S.page=0;render()}}},h('option',{value:''},'Semua / 全部'),h('option',{value:'in'},'Masuk / 入库'),h('option',{value:'out'},'Keluar / 出库'));ty.value=S.ty;
+  return h('div',{},ed,h('div',{cls:'card'},h('h2',{},bi('Riwayat Transaksi','交易记录')),f('q','Cari / 搜索'),h('div',{cls:'row',style:'margin-top:6px'},ty,f('from','','date'),f('to','','date')),
+    h('div',{cls:'sc',style:'margin-top:8px'},tb),!rows.length?h('div',{cls:'msg'},'Tidak ada data / 暂无数据'):'',
+    h('div',{cls:'row',style:'margin-top:8px'},h('button',{cls:'s',on:{onclick:()=>{S.page=Math.max(0,S.page-1);render()}}},'◀'),h('span',{style:'text-align:center'},(S.page+1)+' / '+pages),h('button',{cls:'s',on:{onclick:()=>{S.page=Math.min(pages-1,S.page+1);render()}}},'▶')),
+    dl?h('button',{cls:'p',on:{onclick:e=>exportXlsx(all.slice().reverse(),e.currentTarget)}},bi('Export Laporan Excel + Foto','导出Excel报告（含小票照片）')):''))}
+
+function mini(col,title,fields,list,desc){
+  const ins=fields.map(f=>h('input',{placeholder:f[1],id:'f_'+col+f[0]}));
+  return h('div',{cls:'card'},h('h2',{},title),ins,h('button',{cls:'p',on:{onclick:async()=>{const o={active:true};let ok=true;fields.forEach(f=>{const v=$('f_'+col+f[0]).value.trim();if(f[2]&&!v)ok=false;o[f[0]]=v});if(!ok)return;try{await db.doc(col+'/'+uid()).set(o);log('add '+col,Object.values(o).join(' '));ins.forEach(i=>i.value='')}catch(e){}}}},'+ Tambah / 添加'),
+   h('div',{cls:'sc',style:'margin-top:8px'},h('table',{},list.map(r=>h('tr',{},h('td',{},desc(r)),h('td',{},h('button',{cls:'s',on:{onclick:async()=>{try{await db.doc(col+'/'+r.id).update({active:r.active===false});log('toggle '+col,desc(r))}catch(e){}}}},r.active===false?'Aktifkan / 启用':'Nonaktif / 停用')))))))}
+
+function vIn(close){const L=h('input',{type:'number',inputmode:'decimal',min:'0',step:'0.1'}),D=h('input',{type:'datetime-local',value:loc()}),R=h('input',{placeholder:'Nama / 姓名'}),N=h('input',{placeholder:'Keterangan / 备注'}),F=h('input',{type:'file',accept:'image/*'}),pv=h('div',{cls:'msg ok'});F.onchange=()=>{pv.textContent=F.files[0]?'✓ '+F.files[0].name:''};
+    return h('div',{cls:'card'},h('h2',{},bi('Input Solar Masuk','入库登记')),h('label',{},'Liter / 升'),L,h('label',{},'Tanggal & Jam / 日期时间'),D,h('label',{},'Penanggung Jawab / 负责人'),R,N,h('label',{},'Foto Struk / 小票照片 (opsional / 可选)'),F,pv,h('button',{cls:'p',on:{onclick:async e=>{const l=parseFloat(L.value);if(!(l>0))return say('mi','lit');const bt=e.currentTarget;bt.disabled=true;try{let photo='';if(F.files[0]){const as=await DEMO.use('assets');if(!as)throw 0;photo=(await as.upload(await shrink(F.files[0]))).id}const t=new Date(D.value||Date.now());await db.doc('tx_in/'+uid()).set({liters:l,ts:t.getTime(),at:t.toISOString(),ref:R.value.trim(),note:N.value.trim(),photo});log('masuk',l+' L'+(photo?' +foto':''));L.value=R.value=N.value='';F.value='';pv.textContent='';D.value=loc();say('mi','ok',1);close&&setTimeout(close,600)}catch(er){say('mi','bad')}bt.disabled=false}}},bi('Simpan Solar Masuk','保存入库')),h('div',{id:'mi',cls:'msg'}))}
+const ADM={id:'demo',h:'d584cf5d2ea845b252aea035ce167c019724b7ab6ac79e8269329a81ff5fd3a2'};
+async function shaA(id,pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ppa-admin:'+id+':'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function closeSheet(){document.querySelectorAll('.sh').forEach(e=>e.remove())}
+function sheet(...kids){closeSheet();const ov=h('div',{cls:'sov sh',on:{onclick:e=>{if(e.target===ov)closeSheet()}}},h('div',{cls:'spanel'},...kids));document.body.append(ov);return ov}
+function openIn(){if(!db)return toast('Data belum siap / 数据未就绪',0);
+ if(!S.canIn)return toast('Hanya pengawas/admin yang bisa menambah fuel masuk / 仅监督员或管理员可添加入库',0);
+ const l=L();sheet(h('div',{cls:'row',style:'margin-bottom:8px'},h('b',{},l.ic+' '+Ln(l)+' · Solar Masuk 入库'),h('button',{cls:'s',style:'flex:none',on:{onclick:closeSheet}},'✕')),vIn(closeSheet))}
+function openLogin(){const I=h('input',{placeholder:'ID',autocomplete:'username',autocapitalize:'off'}),P=h('input',{type:'password',placeholder:'Password / 密码',autocomplete:'current-password'});
+ const run=async()=>{if(Date.now()<(S.until||0))return toast('Coba lagi sebentar / 请稍后再试',0);
+  if(I.value.trim()===ADM.id&&await shaA(I.value.trim(),P.value)===ADM.h){S.auth=1;S.fail=0;closeSheet();S.tab='adm';S.sub='unit';S.anim=1;render()}
+  else{S.fail=(S.fail||0)+1;if(S.fail>=5){S.until=Date.now()+30000;S.fail=0}toast('ID atau password salah / 账号或密码错误',0)}};
+ P.onkeydown=e=>{if(e.key==='Enter')run()};
+ sheet(h('h2',{},bi('Login Admin','管理员登录')),h('div',{cls:'k',style:'margin-bottom:6px'},'Demo: ID demo · Password demo / 演示账号: demo · demo'),h('label',{},'ID'),I,h('label',{},'Password / 密码'),P,h('button',{cls:'p',on:{onclick:run}},bi('Masuk','登录')));I.focus()}
+function vAdm(){
+  const mk=(v,a,z)=>h('button',{cls:'s'+(S.sub===v?' on':''),on:{onclick:()=>{S.sub=v;render()}}},a+' '+z);
+  const tabs=h('div',{cls:'tabs'},mk('unit','Unit','设备'),mk('op','Operator','操作员'),mk('set','Pengaturan','设置'),mk('log','Audit','审计'));
+  let b;
+  if(S.sub==='unit')b=mini('units',bi('Master Unit','设备主数据'),[['no','Nomor Unit / 设备编号',1],['jenis','Jenis Unit / 类型'],['kodeP','Kode Perusahaan / 公司代码'],['kode','Kode Unit / 设备代码']],S.units,r=>`${r.no} · ${r.jenis||''} · ${r.kodeP||''} · ${r.kode||''}${r.active===false?' (nonaktif/停用)':''}`);
+  else if(S.sub==='op')b=mini('ops',bi('Master Operator','操作员主数据'),[['name','Nama / 姓名',1],['idc','ID Card / 工号'],['jab','Jabatan / 职位']],S.ops,r=>`${r.name} · ${r.idc||''} · ${r.jab||''}${r.active===false?' (nonaktif/停用)':''}`);
+  else if(S.sub==='set'){const M=h('input',{type:'number',min:'0',value:S.set.min||0}),CP=h('input',{type:'number',min:'0',value:S.set.cap||'',placeholder:'mis. 20000'});b=h('div',{cls:'card'},h('h2',{},bi('Batas Stok Minimum','最低库存')),h('label',{},'Liter / 升 (kuning/黄 = 1,5×)'),M,h('label',{},'Kapasitas Tangki / 油罐容量 (L, opsional / 可选)'),CP,h('button',{cls:'p',on:{onclick:async()=>{try{await db.doc('settings/main').set({...S.set,min:parseFloat(M.value)||0,cap:parseFloat(CP.value)||0});log('set min',M.value);say('ms','ok',1)}catch(e){say('ms','bad')}}}},'Simpan / 保存'),h('div',{id:'ms',cls:'msg'}))}
+  else b=h('div',{cls:'card'},h('h2',{},bi('Audit Log','审计日志')),h('div',{cls:'sc'},h('table',{},[...S.audit].sort((a,b)=>b.ts-a.ts).slice(0,60).map(r=>h('tr',{},h('td',{},fd(r.ts)),h('td',{},r.a),h('td',{},r.d))))));
+  return h('div',{},h('div',{cls:'row',style:'margin-bottom:8px'},h('button',{cls:'s',on:{onclick:()=>{S.tab='dash';S.anim=1;render()}}},'← Beranda 返回'),h('button',{cls:'s d',on:{onclick:()=>{S.auth=0;S.tab='dash';S.anim=1;render()}}},'Keluar Admin 退出')),tabs,b,S.sub==='set'?pinCard():'')}
+
+function render(){
+  const act=document.activeElement;if(act&&/INPUT|SELECT|TEXTAREA/.test(act.tagName)&&$('m').contains(act)){dirty=true;return}
+  dirty=false;const tabs=['dash','out','hist'];if(!tabs.includes(S.tab)&&!(S.tab==='adm'&&S.admin&&S.auth))S.tab='dash';
+  const IC={dash:'🏠',out:'⛽',hist:'📋',adm:'⚙️'};const nv=$('nav');nv.textContent='';
+ const cb=()=>{const l=L();return h('div',{cls:'cwrap'},h('button',{cls:'cbtn','aria-label':'Lokasi '+l.name,on:{onclick:()=>{const a=document.activeElement;a&&a.blur&&a.blur();S.pop=!S.pop;renderPop()}}},h('span',{cls:'cic'},l.ic),h('span',{cls:'cnm'},l.short)))};
+ const T2={dash:['Beranda','首页'],out:['Keluar','出库'],in:['Masuk','入库'],hist:['Riwayat','记录']},IC2={...IC,in:'📥'};
+ ['dash','out','loc','in','hist'].forEach(t=>{if(t==='loc')return nv.append(cb());
+  nv.append(h('button',{cls:'nb'+(S.tab===t?' on':''),on:{onclick:()=>{navigator.vibrate&&navigator.vibrate(8);if(t==='in')return openIn();S.tab=t;S.edit=null;S.anim=1;render()}}},h('span',{cls:'ic'},IC2[t]),bi(...T2[t])))});
+  let v;try{v=({dash:vDash,out:vOut,hist:vHist,adm:vAdm})[S.tab]()}catch(e){v=h('div',{cls:'card'},'Terjadi kesalahan tampilan / 显示出错: '+e.message)}if(S.tab==='out'||S.tab==='adm')v.classList.add('narrow');if(S.anim){v.className+=' pg';S.anim=0}$('m').textContent='';$('m').append(v);renderPop()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty)render()},300));
+
+(async()=>{
+  const user=await DEMO.use('user');const raw=await DEMO.use('db');db=raw?{doc:q=>raw.doc(L().pre+q),collection:q=>raw.collection(L().pre+q)}:null;dl=await DEMO.use('downloads');
+  try{S.admin=user?await user.isOwner():false;S.canIn=S.admin||(user?await user.canEdit():false)}catch(e){}
+  $('hadm').hidden=!S.admin;$('hin').onclick=openIn;$('hadm').onclick=()=>{S.auth?(S.tab='adm',S.anim=1,render()):openLogin()};
+  render();if(!db){$('m').textContent='Data tidak tersedia / 数据不可用. Login claude.ai.';return}
+  $('lok').textContent=Ln(L());start();addEventListener('hashchange',()=>go(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>
